@@ -126,11 +126,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .top.is-scrolled { border-bottom-color: var(--hairline); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand .mark {
-  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-  background: var(--ink); color: var(--on-ink); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.04em;
-  box-shadow: inset 0 -3px 0 var(--accent);
-}
 .brand b { font-weight: 800; font-size: 1.25rem; line-height: 1; letter-spacing: -0.04em; }
 .brand b span { color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 2px; }
@@ -423,7 +418,6 @@ footer a { text-decoration: none; }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Formadex Consulting, retour en haut">
-      <span class="mark" aria-hidden="true">F</span>
       <b>Formadex<span>.</span></b>
     </a>
     <nav class="nav" aria-label="Navigation principale">
