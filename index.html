@@ -1,20 +1,27 @@
 <!doctype html>
 <html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formadex Consulting</title>
 <meta name="description" content="Formation continue, conseil RH, e-learning et événements pour les entreprises, administrations, associations, coopératives et particuliers, au Maroc et à l'étranger.">
+<meta property="og:title" content="Formadex Consulting">
+<meta property="og:description" content="Formation continue, conseil RH, e-learning et montage des dossiers CSF, au Maroc et à l'international.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&h=630&q=75">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Design: tokens from the Vercel-inspired DESIGN.md (VoltAgent/awesome-design-md). Light only, by request.
-   Layout: 1200px column; bands cycle white / soft grey / dark ink; hero split text + floating card. */
+/* Design: Vercel-inspired DESIGN.md tokens (VoltAgent/awesome-design-md); motion per Emil Kowalski's design-engineering rules.
+   Layout: sticky blurred nav; hero text + auto slider; marquee; tabbed service areas; drag carousel; scroll-filled process; parallax band; FAQ; dark contact. */
 :root {
   --canvas: #FFFFFF;
   --canvas-soft: #FAFAFA;
   --canvas-soft-2: #F5F5F5;
   --ink: #171717;
+  --ink-2: #262626;
   --ink-line: #2E2E2E;
   --on-ink: #FFFFFF;
   --text: #4D4D4D;
@@ -24,291 +31,706 @@
   --ring: inset 0 0 0 1px #00000014;
   --e3: 0 2px 2px #0000000A, 0 8px 8px -8px #0000000A, inset 0 0 0 1px #00000014;
   --e4: 0 2px 2px #0000000A, 0 8px 16px -4px #0000000A, inset 0 0 0 1px #00000014;
+  --e5: 0 1px 1px #00000005, 0 8px 16px -4px #0000000A, 0 24px 32px -8px #0000000F, inset 0 0 0 1px #00000014;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --header-h: 64px;
 }
+
+/* Lenis smooth scroll base styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 * { box-sizing: border-box; }
 ::selection { background: var(--ink); color: var(--canvas-soft); }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
   font: 400 1rem/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
 .wrap {
   max-width: 1200px;
   margin: 0 auto;
   padding-left: max(clamp(16px, 4vw, 24px), env(safe-area-inset-left, 0px));
   padding-right: max(clamp(16px, 4vw, 24px), env(safe-area-inset-right, 0px));
 }
-h1, h2, h3 { font-weight: 600; margin: 0; text-wrap: balance; }
-p { margin: 0; }
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
 .label {
   font: 400 0.75rem/1rem var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text);
 }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Nav */
-.top { background: var(--canvas); border-bottom: 1px solid var(--hairline); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 12px; }
-.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border: 0; border-radius: 100px;
+  font: 500 1rem/1.5 var(--sans); text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn .icon { transition: transform 200ms var(--ease-out); }
+.btn.sm { min-height: 34px; padding: 6px 14px; font-size: 0.875rem; line-height: 1.25rem; }
+.btn.primary { background: var(--ink); color: var(--on-ink); }
+.btn.secondary { background: var(--canvas); color: var(--ink); box-shadow: var(--ring); }
+.btn.light { background: var(--on-ink); color: var(--ink); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 0; border-radius: 9999px; background: var(--canvas); color: var(--ink);
+  box-shadow: var(--ring); cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+}
+.icon-btn:active { transform: scale(0.95); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn.primary:hover { opacity: 0.86; }
+  .btn.secondary:hover, .icon-btn:not(:disabled):hover { background: var(--canvas-soft-2); }
+  .btn.light:hover { opacity: 0.9; }
+  .btn:hover .icon { transform: translateX(2px); }
+}
+
+/* ---------- Header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+.top.is-scrolled { border-bottom-color: var(--hairline); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
+.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
 .brand b { font: 600 1.25rem/1 var(--sans); letter-spacing: -0.04em; }
 .brand span { font: 400 0.75rem/1 var(--mono); color: var(--text); }
-nav { display: flex; align-items: center; gap: 4px; }
-nav a:not(.btn) {
+.nav { display: flex; align-items: center; gap: 2px; }
+.nav a:not(.btn) {
   text-decoration: none; color: var(--text);
   font-size: 0.875rem; letter-spacing: -0.02em;
   padding: 8px 12px; border-radius: 9999px;
+  transition: background-color 150ms ease, color 150ms ease;
 }
-nav a:not(.btn):hover { background: var(--canvas-soft-2); color: var(--ink); }
-
-/* Buttons: 100px pills everywhere so pill and 6px radii never mix. */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 40px; padding: 8px 18px; border-radius: 100px;
-  font: 500 1rem/1.5 var(--sans); text-decoration: none;
-  transition: background-color 150ms ease, opacity 150ms ease;
+@media (hover: hover) and (pointer: fine) { .nav a:not(.btn):hover { background: var(--canvas-soft-2); color: var(--ink); } }
+.nav .btn { margin-left: 8px; }
+.menu-btn { display: none; }
+.menu-btn span { position: absolute; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 200ms var(--ease-out); }
+.menu-btn span:first-child { transform: translateY(-3px); }
+.menu-btn span:last-child { transform: translateY(3px); }
+.menu-btn[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+.mobile-nav {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--canvas); border-bottom: 1px solid var(--hairline); box-shadow: 0 16px 32px -16px #0000001F;
+  padding-block: 8px 20px;
+  opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms var(--ease-out), visibility 0s linear 200ms;
 }
-.btn.sm { min-height: 32px; padding: 6px 14px; font-size: 0.875rem; line-height: 1.25rem; margin-left: 8px; }
-.btn.primary { background: var(--ink); color: var(--on-ink); }
-.btn.primary:hover { opacity: 0.85; }
-.btn.secondary { background: var(--canvas); color: var(--ink); box-shadow: var(--ring); }
-.btn.secondary:hover { background: var(--canvas-soft-2); }
+.mobile-nav.is-open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity 200ms ease, transform 200ms var(--ease-out); }
+.mobile-nav .wrap { display: grid; gap: 4px; height: auto; }
+.mobile-nav a:not(.btn) { padding: 12px 0; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.mobile-nav .btn { margin-top: 12px; }
 
-/* Hero band (white) */
-.hero .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; padding-block: 96px; }
-.hero-text { display: grid; gap: 24px; min-width: 0; }
-.hero h1 { font-size: clamp(2.25rem, 5.2vw, 3.5rem); line-height: 1.05; letter-spacing: -0.05em; }
+/* ---------- Hero ---------- */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 72px 88px; }
+.hero-text { display: grid; gap: 24px; justify-items: start; min-width: 0; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 12px 4px 8px; border-radius: 9999px; background: var(--canvas-soft); box-shadow: var(--ring);
+  font-size: 0.8125rem; color: var(--text);
+}
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px #17171714; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4rem); line-height: 1.02; letter-spacing: -0.055em; }
 .hero h1 em { font-style: normal; color: var(--mute); }
-.hero .lede { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); max-width: 58ch; }
+.hero .lede { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); max-width: 54ch; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; font-size: 0.875rem; color: var(--text); }
+.ticks li { display: inline-flex; align-items: center; gap: 6px; }
 
-.panel {
-  background: var(--canvas); box-shadow: var(--e4);
-  border-radius: 12px; padding: 32px;
-  display: grid; gap: 16px; min-width: 0;
+.slider { position: relative; min-width: 0; }
+.slides {
+  position: relative; aspect-ratio: 6 / 5; border-radius: 16px; overflow: hidden;
+  background: var(--canvas-soft-2); box-shadow: var(--e5); touch-action: pan-y;
 }
-.panel ul { list-style: none; margin: 0; padding: 0; display: grid; }
-.panel li { font: 600 1.25rem/1.75rem var(--sans); letter-spacing: -0.03em; border-top: 1px solid var(--hairline); padding-block: 12px; }
-.panel li:last-child { padding-bottom: 0; }
-.panel li small { display: block; font: 400 0.875rem/1.25rem var(--sans); letter-spacing: -0.02em; color: var(--text); margin-bottom: 2px; }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 800ms ease; }
+.slide.is-active { opacity: 1; z-index: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6500ms linear; user-select: none; -webkit-user-drag: none; }
+.slide.is-active img { transform: scale(1); }
+.slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-between; align-items: end; gap: 12px;
+  padding: 56px 20px 18px; color: #FFFFFF;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+  font-weight: 500; letter-spacing: -0.02em;
+}
+.slide figcaption span { font: 400 0.75rem/1rem var(--mono); opacity: 0.8; }
+.chip {
+  position: absolute; z-index: 2; top: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: var(--e4); font-size: 0.8125rem; font-weight: 500; color: var(--ink);
+}
+.chip.one { left: 16px; }
+.chip.two { right: 16px; }
+.slider-ui { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.bars { display: flex; gap: 6px; flex: 1; min-width: 0; }
+.bar { flex: 1; height: 28px; display: flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.bar span { display: block; width: 100%; height: 3px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.bar.is-active i { animation: fill 6s linear forwards; }
+.slider.is-paused .bar.is-active i { animation-play-state: paused; }
+@keyframes fill { to { transform: scaleX(1); } }
+.slider-ui .arrows { display: flex; gap: 8px; }
 
-/* Content bands */
-.block .wrap { padding-block: 96px; display: grid; gap: 48px; }
-.block.soft { background: var(--canvas-soft); border-block: 1px solid var(--hairline); }
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden; border-block: 1px solid var(--hairline); background: var(--canvas-soft);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
+.marquee-group { display: flex; align-items: center; gap: 36px; padding: 18px 36px 18px 0; }
+.marquee-group span { font-weight: 500; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+.marquee-group i { width: 6px; height: 6px; background: var(--hairline-strong); transform: rotate(45deg); flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (hover: hover) and (pointer: fine) { .marquee:hover .marquee-track { animation-play-state: paused; } }
+
+/* ---------- Sections ---------- */
+.block .wrap { padding-block: 104px; display: grid; gap: 48px; }
+.block.soft { background: var(--canvas-soft); border-bottom: 1px solid var(--hairline); }
 .head { display: grid; gap: 12px; max-width: 64ch; }
-.head h2 { font-size: clamp(1.75rem, 3.5vw, 2rem); line-height: 1.25; letter-spacing: -0.04em; }
+.head h2 { font-size: clamp(1.875rem, 3.8vw, 2.5rem); line-height: 1.15; letter-spacing: -0.045em; }
 .head p { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); }
+.head-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
 
-.domains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.domain {
-  background: var(--canvas); box-shadow: var(--e3); border-radius: 8px;
-  padding: 24px; display: grid; gap: 16px; align-content: start; min-width: 0;
+/* Tabs */
+.tabs-shell { display: grid; gap: 32px; }
+.tabs {
+  position: relative; display: inline-flex; gap: 4px; padding: 4px; justify-self: start; max-width: 100%;
+  background: var(--canvas); box-shadow: var(--ring); border-radius: 9999px;
+  overflow-x: auto; scrollbar-width: none;
 }
-.domain h3 { font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.04em; }
-.domain ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.domain li { position: relative; padding-left: 20px; color: var(--text); }
-.domain li::before {
-  content: ""; position: absolute; left: 2px; top: 0.6em;
-  width: 6px; height: 6px; background: var(--ink); transform: rotate(45deg);
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; z-index: 1; flex: none;
+  padding: 10px 18px; border: 0; border-radius: 9999px; background: none; cursor: pointer;
+  font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.02em; color: var(--text); white-space: nowrap;
+  transition: color 200ms ease;
 }
+.tab[aria-selected="true"] { color: var(--on-ink); }
+@media (hover: hover) and (pointer: fine) { .tab[aria-selected="false"]:hover { color: var(--ink); } }
+.tab-indicator { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9999px; background: var(--ink); }
+.tabs.is-ready .tab-indicator { transition: transform 300ms var(--ease-out), width 300ms var(--ease-out); }
+.tabpanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.tabpanel[hidden] { display: none; }
+.tabpanel figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--canvas-soft-2); box-shadow: var(--e3); }
+.tabpanel figure img { width: 100%; height: 100%; object-fit: cover; }
+.copy { display: grid; gap: 16px; align-content: start; justify-items: start; min-width: 0; }
+.copy h3 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.04em; }
+.copy > p { font-size: 1.0625rem; line-height: 1.65; color: var(--text); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list li { position: relative; padding-left: 22px; color: var(--text); }
+.list li::before { content: ""; position: absolute; left: 3px; top: 0.6em; width: 6px; height: 6px; background: var(--ink); transform: rotate(45deg); }
 
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-.steps li { padding: 20px 20px 0 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.steps li + li { padding-left: 20px; border-left: 1px solid var(--hairline); }
+/* Carousel */
+.carousel { display: grid; gap: 24px; min-width: 0; }
+.track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 28%, 320px); gap: 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding-bottom: 4px; cursor: grab;
+}
+.track::-webkit-scrollbar { display: none; }
+.track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.fcard { scroll-snap-align: start; display: grid; gap: 14px; align-content: start; }
+.fcard figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--canvas-soft-2); }
+.fcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); pointer-events: none; -webkit-user-drag: none; }
+@media (hover: hover) and (pointer: fine) { .fcard:hover img { transform: scale(1.04); } }
+.fcard .tag {
+  position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92); font: 400 0.6875rem/1rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+}
+.fcard h3 { font-size: 1.125rem; line-height: 1.5rem; letter-spacing: -0.02em; }
+.fcard p { font-size: 0.875rem; line-height: 1.25rem; letter-spacing: -0.01em; color: var(--text); margin-top: -8px; }
+.track-progress { height: 2px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
+.track-progress i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0.3); transition: transform 150ms linear; }
+.carousel-nav { display: flex; gap: 8px; }
+
+/* Process */
+.steps-wrap { position: relative; }
+.steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rail { position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--hairline); }
+.rail i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; }
+.steps li { position: relative; padding: 36px 24px 0 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.steps li::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 4px var(--canvas-soft);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.steps.js-steps li:not(.is-on)::before { background: var(--canvas); box-shadow: inset 0 0 0 2px var(--hairline-strong), 0 0 0 4px var(--canvas-soft); }
 .steps .n { font: 400 0.75rem/1rem var(--mono); color: var(--text); }
 .steps h3 { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.03em; }
-.steps p { font-size: 0.875rem; line-height: 1.25rem; letter-spacing: -0.02em; color: var(--text); }
+.steps p { font-size: 0.875rem; line-height: 1.25rem; letter-spacing: -0.01em; color: var(--text); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills span { background: var(--canvas); box-shadow: var(--ring); border-radius: 9999px; padding: 6px 14px; font-size: 0.875rem; letter-spacing: -0.02em; color: var(--text); }
 
-.formats { display: flex; flex-wrap: wrap; gap: 8px; }
-.formats span {
-  background: var(--canvas-soft); box-shadow: var(--ring); border-radius: 9999px;
-  padding: 6px 14px; font-size: 0.875rem; letter-spacing: -0.02em; color: var(--text);
+/* Parallax band */
+.band { position: relative; overflow: hidden; isolation: isolate; color: #FFFFFF; background: var(--ink); }
+.band img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; z-index: -2; }
+.band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.45) 60%, rgba(10, 10, 10, 0.2) 100%); }
+.band .wrap { padding-block: 136px; display: grid; gap: 20px; justify-items: start; }
+.band .label { color: rgba(255, 255, 255, 0.72); }
+.band h2 { font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -0.05em; max-width: 18ch; }
+.band p { font-size: 1.125rem; line-height: 1.75rem; color: rgba(255, 255, 255, 0.82); max-width: 52ch; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.faq { border-top: 1px solid var(--hairline); }
+.faq-item { border-bottom: 1px solid var(--hairline); }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 22px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: -0.02em; color: var(--ink);
 }
+.faq-q .plus {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%;
+  box-shadow: var(--ring); transition: transform 250ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.faq-q[aria-expanded="true"] .plus { transform: rotate(45deg); background: var(--ink); color: var(--on-ink); }
+.faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 300ms var(--ease-out), visibility 0s linear 300ms; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { padding: 0 48px 22px 0; color: var(--text); line-height: 1.65; opacity: 0; transition: opacity 200ms ease; }
+.faq-item.is-open .faq-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 300ms var(--ease-out); }
+.faq-item.is-open .faq-a p { opacity: 1; transition: opacity 250ms ease 60ms; }
 
-/* Contact band (dark ink) */
+/* Contact */
 .contact { background: var(--ink); color: var(--on-ink); }
-.contact .wrap { padding-block: 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact .wrap { padding-block: 104px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.contact .head { justify-items: start; }
 .contact .label, .contact .head p { color: var(--hairline-strong); }
-.contact dl { margin: 0; display: grid; }
-.contact dl > div { border-top: 1px solid var(--ink-line); padding-block: 16px; display: grid; gap: 4px; }
-.contact dd { margin: 0; font: 600 1.25rem/1.75rem var(--sans); letter-spacing: -0.03em; overflow-wrap: anywhere; }
-.contact dd a { text-decoration: none; }
-.contact dd a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.contact a:focus-visible { outline-color: var(--on-ink); }
+.contact .head .btn { margin-top: 12px; }
+.mails { margin: 0; display: grid; }
+.mails > div { border-top: 1px solid var(--ink-line); padding-block: 18px; display: grid; gap: 6px; }
+.mails > div:last-child { border-bottom: 1px solid var(--ink-line); }
+.mails dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mails a { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+@media (hover: hover) and (pointer: fine) { .mails a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.contact :focus-visible { outline-color: var(--on-ink); }
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 6px 12px; border: 0; border-radius: 9999px; background: var(--ink-2); color: var(--on-ink); cursor: pointer;
+  font-size: 0.8125rem; font-weight: 500;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease;
+}
+.copy-btn:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: var(--ink-line); } }
+.copy-btn span { transition: filter 200ms ease, opacity 200ms ease; }
+.copy-btn.is-swapping span { filter: blur(2px); opacity: 0.4; }
 
-footer { background: var(--canvas); }
 footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--text); font-size: 0.875rem; }
+footer a { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--ink); } }
 
+/* ---------- Responsive ---------- */
 @media (max-width: 959px) {
-  .hero .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
-  .steps { grid-template-columns: 1fr; border-top: 0; }
-  .steps li, .steps li + li { padding: 16px 0 16px 20px; border-left: 1px solid var(--ink); }
-  .steps li + li { border-top: 1px solid var(--hairline); }
+  .hero .wrap, .tabpanel, .faq-grid, .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero .wrap { padding-block: 48px 72px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .rail { top: 0; bottom: 0; left: 5px; right: auto; width: 2px; height: auto; }
+  .rail i { transform-origin: top; }
+  .steps li { padding: 0 0 32px 36px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .track { grid-auto-columns: clamp(240px, 42%, 320px); }
+}
+@media (max-width: 759px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-grid; position: relative; }
 }
 @media (max-width: 599px) {
-  nav a:not(.btn) { display: none; }
-  .domains { grid-template-columns: 1fr; }
-  .hero .wrap, .block .wrap, .contact .wrap { padding-block: 64px; }
+  .block .wrap, .contact .wrap { padding-block: 72px; }
+  .band .wrap { padding-block: 96px; }
+  .chip.two { display: none; }
+  .track { grid-auto-columns: 78%; }
+  .faq-a p { padding-right: 0; }
+  .mails dd { flex-wrap: wrap; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .slide img, .slide.is-active img { transform: none; transition: none; }
+  .bar.is-active i { animation: none; transform: scaleX(1); }
+  .fcard img { transition: none; }
+}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">
+    <a class="brand" href="#top" aria-label="Formadex Consulting, retour en haut">
       <b>Formadex</b><span>Consulting</span>
     </a>
-    <nav aria-label="Navigation principale">
-      <a href="#domaines">Nos domaines</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#domaines">Domaines</a>
+      <a href="#formats">Formats</a>
       <a href="#demarche">Démarche CSF</a>
+      <a href="#faq">FAQ</a>
       <a class="btn primary sm" href="#contact">Nous contacter</a>
     </nav>
+    <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="wrap">
+      <a href="#domaines">Domaines</a>
+      <a href="#formats">Formats</a>
+      <a href="#demarche">Démarche CSF</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary" href="#contact">Nous contacter</a>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="top">
+  <!-- Hero -->
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <p class="label">Maroc · International</p>
+        <p class="eyebrow"><i></i>Formation · Conseil RH · E-learning</p>
         <h1>Former vos équipes, <em>développer</em> leurs compétences.</h1>
-        <p class="lede">Formation continue, conseil RH, e-learning et événements. Nous prenons en charge votre projet de l'analyse des besoins jusqu'au dossier de remboursement de la formation, notamment dans le cadre des Contrats Spéciaux de Formation (CSF).</p>
+        <p class="lede">Formation continue, conseil RH, e-learning et événements, au Maroc et à l'international. Nous suivons votre projet de l'analyse des besoins jusqu'au dossier de remboursement, notamment dans le cadre des Contrats Spéciaux de Formation (CSF).</p>
         <div class="ctas">
-          <a class="btn primary" href="#contact">Demander une proposition</a>
+          <a class="btn primary" href="#contact">Demander une proposition <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <a class="btn secondary" href="#domaines">Voir nos domaines</a>
         </div>
-      </div>
-      <aside class="panel" aria-label="Nos publics">
-        <p class="label">Nous accompagnons</p>
-        <ul>
-          <li><small>Plans de formation, séminaires, coaching</small>Entreprises</li>
-          <li><small>Formation des agents, conduite du changement</small>Administrations</li>
-          <li><small>Renforcement des capacités</small>Associations &amp; coopératives</li>
-          <li><small>Langues, certifications, concours, soutien scolaire</small>Particuliers</li>
+        <ul class="ticks">
+          <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Ingénierie de formation</li>
+          <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Dossiers CSF</li>
+          <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Présentiel et à distance</li>
         </ul>
-      </aside>
+      </div>
+
+      <div class="slider" aria-roledescription="carrousel" aria-label="Nos formations en images">
+        <div class="slides">
+          <figure class="slide is-active">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Formateur animant une session devant des participants équipés d'ordinateurs portables" fetchpriority="high">
+            <figcaption>Formation intra-entreprise <span>01 / 04</span></figcaption>
+          </figure>
+          <figure class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Séminaire dans une salle équipée d'un écran de projection" decoding="async">
+            <figcaption>Séminaires et journées d'études <span>02 / 04</span></figcaption>
+          </figure>
+          <figure class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Intervenant sur scène devant un large public" decoding="async">
+            <figcaption>Conférences et forums <span>03 / 04</span></figcaption>
+          </figure>
+          <figure class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Animateur d'atelier présentant devant un groupe de participants" decoding="async">
+            <figcaption>Ateliers pratiques <span>04 / 04</span></figcaption>
+          </figure>
+        </div>
+        <p class="chip one"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Montage du dossier CSF</p>
+        <p class="chip two">Présentiel · Distanciel · Blended</p>
+        <div class="slider-ui">
+          <div class="bars">
+            <button class="bar is-active" type="button" aria-label="Image 1" aria-current="true"><span><i></i></span></button>
+            <button class="bar" type="button" aria-label="Image 2"><span><i></i></span></button>
+            <button class="bar" type="button" aria-label="Image 3"><span><i></i></span></button>
+            <button class="bar" type="button" aria-label="Image 4"><span><i></i></span></button>
+          </div>
+          <div class="arrows">
+            <button class="icon-btn prev" type="button" aria-label="Image précédente"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+            <button class="icon-btn next" type="button" aria-label="Image suivante"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- Marquee -->
+  <div class="marquee" aria-label="Publics et formats">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Entreprises</span><i></i><span>Administrations</span><i></i><span>Associations</span><i></i><span>Coopératives</span><i></i><span>Particuliers</span><i></i><span>Intra-entreprise</span><i></i><span>Inter-entreprises</span><i></i><span>Webinaires</span><i></i><span>E-learning</span><i></i><span>Coaching</span><i></i><span>Certifications</span><i></i><span>Dossiers CSF</span><i></i>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>Entreprises</span><i></i><span>Administrations</span><i></i><span>Associations</span><i></i><span>Coopératives</span><i></i><span>Particuliers</span><i></i><span>Intra-entreprise</span><i></i><span>Inter-entreprises</span><i></i><span>Webinaires</span><i></i><span>E-learning</span><i></i><span>Coaching</span><i></i><span>Certifications</span><i></i><span>Dossiers CSF</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Domains (tabs) -->
   <section class="block soft" id="domaines">
     <div class="wrap">
-      <div class="head">
+      <div class="head reveal">
         <p class="label">Nos domaines</p>
         <h2>Quatre pôles, un seul interlocuteur</h2>
         <p>Pour les entreprises, les administrations, les associations, les coopératives et les particuliers, au Maroc comme à l'étranger.</p>
       </div>
-      <div class="domains">
-        <article class="domain">
-          <p class="label">Pôle 1</p>
-          <h3>Formation et compétences</h3>
-          <ul>
-            <li>Formation continue, professionnelle et perfectionnement, en intra et en inter-entreprises</li>
-            <li>Séminaires, ateliers, conférences, journées d'études et webinaires</li>
-            <li>Ingénierie de formation et ingénierie pédagogique</li>
-            <li>Coaching individuel et collectif, développement personnel et leadership</li>
-            <li>Préparation aux examens, concours et certifications professionnelles</li>
-            <li>Soutien scolaire, accompagnement éducatif et cours de langues</li>
-          </ul>
-        </article>
-        <article class="domain">
-          <p class="label">Pôle 2</p>
-          <h3>Conseil et accompagnement RH</h3>
-          <ul>
-            <li>Conseil en gestion des ressources humaines, en organisation et en management</li>
-            <li>Évaluation des compétences, bilan de compétences et assessment</li>
-            <li>Accompagnement au recrutement</li>
-            <li>Conduite du changement</li>
-            <li>Transformation digitale des organisations</li>
-          </ul>
-        </article>
-        <article class="domain">
-          <p class="label">Pôle 3</p>
-          <h3>Digital et e-learning</h3>
-          <ul>
-            <li>Plateformes e-learning, LMS, marketplace de formations et applications mobiles</li>
-            <li>Production de contenus pédagogiques : vidéos, cours en ligne, podcasts, livres et guides</li>
-            <li>Abonnements, licences et services éducatifs en ligne</li>
-            <li>Chaînes et contenus éducatifs sur les réseaux sociaux</li>
-            <li>Logiciel SaaS de gestion de la formation et des talents</li>
-          </ul>
-        </article>
-        <article class="domain">
-          <p class="label">Pôle 4</p>
-          <h3>Événements, espaces et partenariats</h3>
-          <ul>
-            <li>Salons et forums de l'éducation, de l'emploi et de la formation</li>
-            <li>Location de salles de formation et coworking pédagogique</li>
-            <li>Matériel, outils et supports pédagogiques, import et export</li>
-            <li>Partenariats et franchises avec écoles, universités et organismes de formation</li>
-            <li>Mise en relation entre formateurs, apprenants et organismes</li>
-          </ul>
-        </article>
+      <div class="tabs-shell reveal">
+        <div class="tabs" role="tablist" aria-label="Pôles d'activité">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-1" aria-controls="pole-1" aria-selected="true">Formation</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="pole-2" aria-selected="false" tabindex="-1">Conseil RH</button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="pole-3" aria-selected="false" tabindex="-1">Digital &amp; e-learning</button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="pole-4" aria-selected="false" tabindex="-1">Événements &amp; espaces</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="pole-1" aria-labelledby="tab-1">
+          <figure><img src="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Formateur présentant à des collaborateurs dans un bureau moderne" loading="lazy" decoding="async"></figure>
+          <div class="copy">
+            <p class="label">Pôle 1</p>
+            <h3>Formation et compétences</h3>
+            <p>Des formations construites à partir de vos métiers et de vos objectifs, en présentiel comme à distance.</p>
+            <ul class="list">
+              <li>Formation continue, professionnelle et perfectionnement, en intra et en inter-entreprises</li>
+              <li>Séminaires, ateliers, conférences, journées d'études et webinaires</li>
+              <li>Ingénierie de formation et ingénierie pédagogique</li>
+              <li>Coaching individuel et collectif, développement personnel et leadership</li>
+              <li>Préparation aux examens, concours et certifications professionnelles</li>
+              <li>Soutien scolaire, accompagnement éducatif et cours de langues</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="pole-2" aria-labelledby="tab-2" hidden>
+          <figure><img src="https://images.unsplash.com/photo-1758520144437-f068ecaf0d83?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Entretien de recrutement dans un bureau" loading="lazy" decoding="async"></figure>
+          <div class="copy">
+            <p class="label">Pôle 2</p>
+            <h3>Conseil et accompagnement RH</h3>
+            <p>Un regard extérieur sur votre organisation, vos talents et vos projets de transformation.</p>
+            <ul class="list">
+              <li>Conseil en gestion des ressources humaines, en organisation et en management</li>
+              <li>Évaluation des compétences, bilan de compétences et assessment</li>
+              <li>Accompagnement au recrutement</li>
+              <li>Conduite du changement</li>
+              <li>Transformation digitale des organisations</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="pole-3" aria-labelledby="tab-3" hidden>
+          <figure><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Ordinateur portable et livre ouvert pour l'apprentissage en ligne" loading="lazy" decoding="async"></figure>
+          <div class="copy">
+            <p class="label">Pôle 3</p>
+            <h3>Digital et e-learning</h3>
+            <p>Des outils et des contenus numériques pour former plus de monde, plus souvent.</p>
+            <ul class="list">
+              <li>Plateformes e-learning, LMS, marketplace de formations et applications mobiles</li>
+              <li>Production de contenus pédagogiques : vidéos, cours en ligne, podcasts, livres et guides</li>
+              <li>Abonnements, licences et services éducatifs en ligne</li>
+              <li>Chaînes et contenus éducatifs sur les réseaux sociaux</li>
+              <li>Logiciel SaaS de gestion de la formation et des talents</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="pole-4" aria-labelledby="tab-4" hidden>
+          <figure><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Public assis lors d'une conférence" loading="lazy" decoding="async"></figure>
+          <div class="copy">
+            <p class="label">Pôle 4</p>
+            <h3>Événements, espaces et partenariats</h3>
+            <p>Des lieux, des événements et un réseau pour faire se rencontrer formateurs, apprenants et organismes.</p>
+            <ul class="list">
+              <li>Salons et forums de l'éducation, de l'emploi et de la formation</li>
+              <li>Location de salles de formation et coworking pédagogique</li>
+              <li>Matériel, outils et supports pédagogiques, import et export</li>
+              <li>Partenariats et franchises avec écoles, universités et organismes de formation</li>
+              <li>Mise en relation entre formateurs, apprenants et organismes</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="demarche">
+  <!-- Formats (carousel) -->
+  <section class="block" id="formats">
     <div class="wrap">
-      <div class="head">
+      <div class="head-row reveal">
+        <div class="head">
+          <p class="label">Formats</p>
+          <h2>Un format pour chaque besoin</h2>
+          <p>Faites glisser pour parcourir nos formats de formation et d'accompagnement.</p>
+        </div>
+        <div class="carousel-nav">
+          <button class="icon-btn c-prev" type="button" aria-label="Formats précédents" disabled><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+          <button class="icon-btn c-next" type="button" aria-label="Formats suivants"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="carousel reveal">
+        <div class="track" tabindex="0" aria-label="Formats proposés">
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1573167507387-6b4b98cb7c13?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Réunion d'équipe autour d'une table de conférence" loading="lazy" decoding="async"><span class="tag">Présentiel</span></figure>
+            <h3>Intra-entreprise</h3>
+            <p>Un programme construit pour vos équipes, dans vos locaux ou dans nos salles.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Participants prenant des notes pendant une session" loading="lazy" decoding="async"><span class="tag">Présentiel</span></figure>
+            <h3>Inter-entreprises</h3>
+            <p>Des sessions ouvertes qui réunissent des participants de plusieurs organisations.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Visioconférence avec plusieurs participants sur un ordinateur portable" loading="lazy" decoding="async"><span class="tag">À distance</span></figure>
+            <h3>Webinaires</h3>
+            <p>Des sessions en direct et interactives, accessibles depuis n'importe où.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Apprenant avec un casque suivant un cours sur ordinateur" loading="lazy" decoding="async"><span class="tag">À distance</span></figure>
+            <h3>E-learning</h3>
+            <p>Des parcours en ligne sur plateforme, à suivre à son rythme.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1758273240360-76b908e7582a?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Séance de coaching individuel entre deux personnes" loading="lazy" decoding="async"><span class="tag">Accompagnement</span></figure>
+            <h3>Coaching individuel</h3>
+            <p>Un accompagnement personnalisé pour les managers et les dirigeants.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Groupe travaillant ensemble autour d'une table en bois" loading="lazy" decoding="async"><span class="tag">Accompagnement</span></figure>
+            <h3>Coaching d'équipe</h3>
+            <p>Des séances collectives pour renforcer la cohésion et la performance.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Enseignant présentant devant des étudiants en classe" loading="lazy" decoding="async"><span class="tag">Particuliers</span></figure>
+            <h3>Langues et soutien scolaire</h3>
+            <p>Cours de langues, soutien scolaire et préparation aux examens et concours.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Enregistrement d'un podcast en studio" loading="lazy" decoding="async"><span class="tag">Contenus</span></figure>
+            <h3>Vidéos et podcasts</h3>
+            <p>Des contenus pédagogiques produits pour vos programmes de formation.</p>
+          </article>
+        </div>
+        <div class="track-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="block soft" id="demarche">
+    <div class="wrap">
+      <div class="head reveal">
         <p class="label">Notre démarche</p>
         <h2>Votre plan de formation, du besoin au remboursement</h2>
         <p>Nous montons avec vous le plan de formation et le dossier de financement, pour que votre budget formation soit utilisé et remboursé dans les règles.</p>
       </div>
-      <ol class="steps">
-        <li>
-          <span class="n">ÉTAPE 1</span>
-          <h3>Analyse des besoins</h3>
-          <p>Entretiens avec la direction et les managers, cartographie des compétences à développer.</p>
-        </li>
-        <li>
-          <span class="n">ÉTAPE 2</span>
-          <h3>Plan de formation</h3>
-          <p>Actions, publics, calendrier et budget, validés avec vous.</p>
-        </li>
-        <li>
-          <span class="n">ÉTAPE 3</span>
-          <h3>Dossier de financement</h3>
-          <p>Montage du dossier dans le cadre des CSF avant le démarrage des actions.</p>
-        </li>
-        <li>
-          <span class="n">ÉTAPE 4</span>
-          <h3>Réalisation</h3>
-          <p>En présentiel, à distance ou en blended, en intra ou en inter-entreprises.</p>
-        </li>
-        <li>
-          <span class="n">ÉTAPE 5</span>
-          <h3>Évaluation et remboursement</h3>
-          <p>Évaluation des acquis, bilan remis à la direction et pièces de remboursement.</p>
-        </li>
-      </ol>
-      <div class="formats" aria-label="Formats proposés">
-        <span>Intra-entreprise</span>
-        <span>Inter-entreprises</span>
-        <span>Webinaires</span>
-        <span>E-learning</span>
-        <span>Coaching individuel</span>
-        <span>Coaching d'équipe</span>
+      <div class="steps-wrap">
+        <ol class="steps">
+          <li>
+            <span class="n">ÉTAPE 1</span>
+            <h3>Analyse des besoins</h3>
+            <p>Entretiens avec la direction et les managers, cartographie des compétences à développer.</p>
+          </li>
+          <li>
+            <span class="n">ÉTAPE 2</span>
+            <h3>Plan de formation</h3>
+            <p>Actions, publics, calendrier et budget, validés avec vous.</p>
+          </li>
+          <li>
+            <span class="n">ÉTAPE 3</span>
+            <h3>Dossier de financement</h3>
+            <p>Montage du dossier dans le cadre des CSF avant le démarrage des actions.</p>
+          </li>
+          <li>
+            <span class="n">ÉTAPE 4</span>
+            <h3>Réalisation</h3>
+            <p>En présentiel, à distance ou en blended, en intra ou en inter-entreprises.</p>
+          </li>
+          <li>
+            <span class="n">ÉTAPE 5</span>
+            <h3>Évaluation et remboursement</h3>
+            <p>Évaluation des acquis, bilan remis à la direction et pièces de remboursement.</p>
+          </li>
+        </ol>
+        <span class="rail" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="pills reveal" aria-label="Formats proposés">
+        <span>Intra-entreprise</span><span>Inter-entreprises</span><span>Webinaires</span><span>E-learning</span><span>Coaching individuel</span><span>Coaching d'équipe</span>
       </div>
     </div>
   </section>
 
+  <!-- Parallax band -->
+  <section class="band" aria-labelledby="band-title">
+    <img src="https://images.unsplash.com/photo-1740602550091-0943d7cfb720?auto=format&fit=crop&w=2000&h=1100&q=70" width="2000" height="1100" alt="" loading="lazy" decoding="async">
+    <div class="wrap">
+      <p class="label reveal">Maroc · International</p>
+      <h2 class="reveal" id="band-title">Au Maroc et à l'international</h2>
+      <p class="reveal">Nous intervenons partout au Maroc et à l'étranger, directement ou avec des écoles, des universités et des organismes de formation partenaires.</p>
+      <a class="btn light reveal" href="#contact">Parler de votre projet <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap faq-grid">
+      <div class="head reveal">
+        <p class="label">Questions fréquentes</p>
+        <h2>Ce que l'on nous demande souvent</h2>
+        <p>Une autre question ? Écrivez-nous à sales@formadex-consulting.com.</p>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item is-open">
+          <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1">Qu'est-ce que le CSF ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-1"><div><p>Les Contrats Spéciaux de Formation (CSF) permettent aux entreprises assujetties à la taxe de formation professionnelle d'obtenir le remboursement d'une partie de leurs actions de formation, selon les conditions en vigueur. Nous préparons avec vous le plan de formation et le dossier.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Proposez-vous des formations sur mesure ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-2"><div><p>Oui. En intra-entreprise, le programme est construit à partir de l'analyse de vos besoins, de vos métiers et de vos contraintes de planning.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Les formations peuvent-elles se faire à distance ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-3"><div><p>Oui, en webinaire, en e-learning ou en blended, qui combine sessions en salle et modules à distance.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">Accompagnez-vous les particuliers ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-4"><div><p>Oui : préparation aux examens, concours et certifications, cours de langues, soutien scolaire et coaching individuel.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Intervenez-vous en dehors du Maroc ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-5"><div><p>Oui, nous intervenons au Maroc et à l'étranger, directement ou avec des organismes partenaires.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
   <section class="contact" id="contact">
     <div class="wrap">
-      <div class="head">
+      <div class="head reveal">
         <p class="label">Contact</p>
         <h2>Parlons de votre projet</h2>
         <p>Dites-nous qui vous souhaitez former, sur quels sujets et dans quels délais. Nous revenons vers vous avec une proposition et, si votre entreprise y est éligible, le montage du dossier CSF.</p>
+        <a class="btn light" href="mailto:sales@formadex-consulting.com">Écrire à l'équipe commerciale <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
-      <dl>
-        <div><dt class="label">Ventes et devis</dt><dd><a href="mailto:sales@formadex-consulting.com">sales@formadex-consulting.com</a></dd></div>
-        <div><dt class="label">Contacts directs</dt><dd><a href="mailto:i.fouad@formadex-consulting.com">i.fouad@formadex-consulting.com</a></dd><dd><a href="mailto:b.khalid@formadex-consulting.com">b.khalid@formadex-consulting.com</a></dd></div>
+      <dl class="mails reveal">
+        <div>
+          <dt class="label">Ventes et devis</dt>
+          <dd><a href="mailto:sales@formadex-consulting.com">sales@formadex-consulting.com</a><button class="copy-btn" type="button" data-copy="sales@formadex-consulting.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5v-6A1.5 1.5 0 0 1 4.5 3h6"/></svg><span>Copier</span></button></dd>
+        </div>
+        <div>
+          <dt class="label">Contact direct</dt>
+          <dd><a href="mailto:i.fouad@formadex-consulting.com">i.fouad@formadex-consulting.com</a><button class="copy-btn" type="button" data-copy="i.fouad@formadex-consulting.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5v-6A1.5 1.5 0 0 1 4.5 3h6"/></svg><span>Copier</span></button></dd>
+        </div>
+        <div>
+          <dt class="label">Contact direct</dt>
+          <dd><a href="mailto:b.khalid@formadex-consulting.com">b.khalid@formadex-consulting.com</a><button class="copy-btn" type="button" data-copy="b.khalid@formadex-consulting.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5v-6A1.5 1.5 0 0 1 4.5 3h6"/></svg><span>Copier</span></button></dd>
+        </div>
       </dl>
     </div>
   </section>
@@ -317,5 +739,234 @@ footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; justify-cont
 <footer>
   <div class="wrap">
     <span>© 2026 Formadex Consulting · formadex-consulting.com</span>
+    <a href="https://unsplash.com" target="_blank" rel="noopener">Photos : Unsplash</a>
   </div>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+  // Header hairline once the page scrolls
+  const header = $('.top');
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menuBtn = $('.menu-btn');
+  const mobileNav = $('#mobile-nav');
+  const setMenu = open => { menuBtn.setAttribute('aria-expanded', String(open)); mobileNav.classList.toggle('is-open', open); };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  $$('a', mobileNav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // Hero slider: the CSS progress bar drives autoplay, so pausing the bar pauses the slider
+  const slider = $('.slider');
+  const slides = $$('.slide', slider);
+  const bars = $$('.bar', slider);
+  let current = 0;
+  const show = i => {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('is-active', k === current); s.setAttribute('aria-hidden', String(k !== current)); });
+    bars.forEach((b, k) => { b.classList.toggle('is-active', k === current); b.toggleAttribute('aria-current', k === current); });
+  };
+  bars.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  $('.prev', slider).addEventListener('click', () => show(current - 1));
+  $('.next', slider).addEventListener('click', () => show(current + 1));
+  slider.addEventListener('animationend', e => { if (e.animationName === 'fill') show(current + 1); });
+  const pause = on => slider.classList.toggle('is-paused', on);
+  slider.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pause(true); });
+  slider.addEventListener('pointerleave', () => pause(false));
+  slider.addEventListener('focusin', () => pause(true));
+  slider.addEventListener('focusout', () => pause(false));
+  const stage = $('.slides', slider);
+  let sx = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stage.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+
+  // Tabs with sliding indicator
+  const tablist = $('[role="tablist"]');
+  const tabs = $$('[role="tab"]', tablist);
+  const indicator = $('.tab-indicator', tablist);
+  const place = t => { indicator.style.width = t.offsetWidth + 'px'; indicator.style.transform = `translateX(${t.offsetLeft}px)`; };
+  const select = (t, animate) => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+    $$('[role="tabpanel"]').forEach(p => { p.hidden = p.id !== t.getAttribute('aria-controls'); });
+    place(t);
+    if (tablist.scrollWidth > tablist.clientWidth) tablist.scrollTo({ left: t.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
+    if (!animate || reduce) return;
+    const panel = document.getElementById(t.getAttribute('aria-controls'));
+    $('img', panel).animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500, easing: EASE });
+    [...$('.copy', panel).children].forEach((el, i) => el.animate(
+      [{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(2px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+      { duration: 350, delay: i * 40, easing: EASE, fill: 'backwards' }
+    ));
+  };
+  tabs.forEach(t => t.addEventListener('click', () => select(t, true)));
+  tablist.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const t = tabs[(next + tabs.length) % tabs.length];
+    t.focus();
+    select(t, false); // keyboard switches stay instant
+  });
+  const placeActive = () => place(tabs.find(t => t.getAttribute('aria-selected') === 'true'));
+  placeActive();
+  requestAnimationFrame(() => tablist.classList.add('is-ready'));
+  addEventListener('resize', placeActive);
+  if (document.fonts) document.fonts.ready.then(placeActive);
+
+  // Formats carousel: buttons, progress, mouse drag (touch uses native scrolling)
+  const track = $('.track');
+  const cPrev = $('.c-prev');
+  const cNext = $('.c-next');
+  const progress = $('.track-progress i');
+  const stepSize = () => $('.fcard', track).offsetWidth + parseFloat(getComputedStyle(track).columnGap || '20');
+  cPrev.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: reduce ? 'auto' : 'smooth' }));
+  cNext.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: reduce ? 'auto' : 'smooth' }));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = track.scrollWidth - track.clientWidth;
+    progress.style.transform = `scaleX(${Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth)})`;
+    cPrev.disabled = track.scrollLeft <= 2;
+    cNext.disabled = track.scrollLeft >= max - 2;
+  };
+  track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+  let drag = null;
+  let dragged = false;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, id: e.pointerId };
+    dragged = false;
+  });
+  track.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) > 4) { dragged = true; track.classList.add('is-dragging'); track.setPointerCapture(drag.id); }
+    if (dragged) track.scrollLeft = drag.left - dx;
+  });
+  const endDrag = () => { drag = null; track.classList.remove('is-dragging'); };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: stepSize() }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -stepSize() }); }
+  });
+
+  // FAQ accordion
+  $$('.faq-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const open = !item.classList.contains('is-open');
+    item.classList.toggle('is-open', open);
+    q.setAttribute('aria-expanded', String(open));
+  }));
+
+  // Copy email buttons
+  $$('.copy-btn').forEach(btn => {
+    const label = $('span', btn);
+    let timer;
+    const swap = text => {
+      btn.classList.add('is-swapping');
+      setTimeout(() => { label.textContent = text; btn.classList.remove('is-swapping'); }, 120);
+    };
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.copy;
+      const done = () => { swap('Copié'); clearTimeout(timer); timer = setTimeout(() => swap('Copier'), 1600); };
+      const fallback = () => {
+        const range = document.createRange();
+        range.selectNodeContents(btn.previousElementSibling);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(value).then(done, fallback); else fallback();
+    });
+  });
+
+  // Scroll-driven motion (skipped entirely if the libraries fail to load)
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const steps = $('.steps');
+  const stepItems = $$('li', steps);
+  const light = p => stepItems.forEach((li, i) => li.classList.toggle('is-on', p >= i / (stepItems.length - 1) - 0.001));
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    if (!window.Lenis) return;
+    const lenis = new Lenis({ lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+    const raf = t => lenis.raf(t * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+    const onAnchor = e => {
+      const id = e.currentTarget.getAttribute('href');
+      const target = id === '#top' ? 0 : document.querySelector(id);
+      if (target === null) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -72, duration: 1.1 });
+    };
+    const anchors = $$('a[href^="#"]');
+    anchors.forEach(a => a.addEventListener('click', onAnchor));
+    return () => { anchors.forEach(a => a.removeEventListener('click', onAnchor)); gsap.ticker.remove(raf); lenis.destroy(); };
+  });
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.hero-text > *', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07 });
+    gsap.from('.slides', { y: 32, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.15 });
+    gsap.from('.chip', { y: 10, opacity: 0, scale: 0.96, duration: 0.8, ease: 'expo.out', stagger: 0.1, delay: 0.6 });
+    gsap.from('.slider-ui', { opacity: 0, duration: 0.6, delay: 0.5 });
+
+    gsap.set('.reveal', { y: 24, opacity: 0 });
+    ScrollTrigger.batch('.reveal', {
+      start: 'top 88%',
+      once: true,
+      onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.07, overwrite: true })
+    });
+    gsap.from('.fcard', {
+      y: 32, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06,
+      scrollTrigger: { trigger: '.track', start: 'top 85%', once: true }
+    });
+
+    gsap.fromTo('.band img', { yPercent: -8 }, {
+      yPercent: 8, ease: 'none',
+      scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+  mm.add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    desktop: '(min-width: 960px)'
+  }, ctx => {
+    const { motion, desktop } = ctx.conditions;
+    if (!motion) { light(1); return; }
+    steps.classList.add('js-steps');
+    light(0);
+    const axis = desktop ? 'scaleX' : 'scaleY';
+    gsap.fromTo('.rail i', { [axis]: 0 }, {
+      [axis]: 1, ease: 'none',
+      scrollTrigger: {
+        trigger: steps, start: 'top 78%', end: desktop ? 'top 35%' : 'bottom 60%', scrub: 0.5,
+        onUpdate: self => light(self.progress)
+      }
+    });
+    return () => steps.classList.remove('js-steps');
+  });
+})();
+</script>
+</body>
+</html>
