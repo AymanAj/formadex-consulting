@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formadex Consulting</title>
+<meta name="description" content="Formation continue, conseil RH, e-learning et événements pour les entreprises, administrations, associations, coopératives et particuliers, au Maroc et à l'étranger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Design: tokens from the Vercel-inspired DESIGN.md (VoltAgent/awesome-design-md). Light only, by request.
+   Layout: 1200px column; bands cycle white / soft grey / dark ink; hero split text + floating card. */
+:root {
+  --canvas: #FFFFFF;
+  --canvas-soft: #FAFAFA;
+  --canvas-soft-2: #F5F5F5;
+  --ink: #171717;
+  --ink-line: #2E2E2E;
+  --on-ink: #FFFFFF;
+  --text: #4D4D4D;
+  --mute: #888888;
+  --hairline: #EBEBEB;
+  --hairline-strong: #A1A1A1;
+  --ring: inset 0 0 0 1px #00000014;
+  --e3: 0 2px 2px #0000000A, 0 8px 8px -8px #0000000A, inset 0 0 0 1px #00000014;
+  --e4: 0 2px 2px #0000000A, 0 8px 16px -4px #0000000A, inset 0 0 0 1px #00000014;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+::selection { background: var(--ink); color: var(--canvas-soft); }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(clamp(16px, 4vw, 24px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 24px), env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.label {
+  font: 400 0.75rem/1rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Nav */
+.top { background: var(--canvas); border-bottom: 1px solid var(--hairline); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 12px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand b { font: 600 1.25rem/1 var(--sans); letter-spacing: -0.04em; }
+.brand span { font: 400 0.75rem/1 var(--mono); color: var(--text); }
+nav { display: flex; align-items: center; gap: 4px; }
+nav a:not(.btn) {
+  text-decoration: none; color: var(--text);
+  font-size: 0.875rem; letter-spacing: -0.02em;
+  padding: 8px 12px; border-radius: 9999px;
+}
+nav a:not(.btn):hover { background: var(--canvas-soft-2); color: var(--ink); }
+
+/* Buttons: 100px pills everywhere so pill and 6px radii never mix. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 8px 18px; border-radius: 100px;
+  font: 500 1rem/1.5 var(--sans); text-decoration: none;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+.btn.sm { min-height: 32px; padding: 6px 14px; font-size: 0.875rem; line-height: 1.25rem; margin-left: 8px; }
+.btn.primary { background: var(--ink); color: var(--on-ink); }
+.btn.primary:hover { opacity: 0.85; }
+.btn.secondary { background: var(--canvas); color: var(--ink); box-shadow: var(--ring); }
+.btn.secondary:hover { background: var(--canvas-soft-2); }
+
+/* Hero band (white) */
+.hero .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; padding-block: 96px; }
+.hero-text { display: grid; gap: 24px; min-width: 0; }
+.hero h1 { font-size: clamp(2.25rem, 5.2vw, 3.5rem); line-height: 1.05; letter-spacing: -0.05em; }
+.hero h1 em { font-style: normal; color: var(--mute); }
+.hero .lede { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); max-width: 58ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.panel {
+  background: var(--canvas); box-shadow: var(--e4);
+  border-radius: 12px; padding: 32px;
+  display: grid; gap: 16px; min-width: 0;
+}
+.panel ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.panel li { font: 600 1.25rem/1.75rem var(--sans); letter-spacing: -0.03em; border-top: 1px solid var(--hairline); padding-block: 12px; }
+.panel li:last-child { padding-bottom: 0; }
+.panel li small { display: block; font: 400 0.875rem/1.25rem var(--sans); letter-spacing: -0.02em; color: var(--text); margin-bottom: 2px; }
+
+/* Content bands */
+.block .wrap { padding-block: 96px; display: grid; gap: 48px; }
+.block.soft { background: var(--canvas-soft); border-block: 1px solid var(--hairline); }
+.head { display: grid; gap: 12px; max-width: 64ch; }
+.head h2 { font-size: clamp(1.75rem, 3.5vw, 2rem); line-height: 1.25; letter-spacing: -0.04em; }
+.head p { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); }
+
+.domains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.domain {
+  background: var(--canvas); box-shadow: var(--e3); border-radius: 8px;
+  padding: 24px; display: grid; gap: 16px; align-content: start; min-width: 0;
+}
+.domain h3 { font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.04em; }
+.domain ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.domain li { position: relative; padding-left: 20px; color: var(--text); }
+.domain li::before {
+  content: ""; position: absolute; left: 2px; top: 0.6em;
+  width: 6px; height: 6px; background: var(--ink); transform: rotate(45deg);
+}
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.steps li { padding: 20px 20px 0 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.steps li + li { padding-left: 20px; border-left: 1px solid var(--hairline); }
+.steps .n { font: 400 0.75rem/1rem var(--mono); color: var(--text); }
+.steps h3 { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.03em; }
+.steps p { font-size: 0.875rem; line-height: 1.25rem; letter-spacing: -0.02em; color: var(--text); }
+
+.formats { display: flex; flex-wrap: wrap; gap: 8px; }
+.formats span {
+  background: var(--canvas-soft); box-shadow: var(--ring); border-radius: 9999px;
+  padding: 6px 14px; font-size: 0.875rem; letter-spacing: -0.02em; color: var(--text);
+}
+
+/* Contact band (dark ink) */
+.contact { background: var(--ink); color: var(--on-ink); }
+.contact .wrap { padding-block: 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact .label, .contact .head p { color: var(--hairline-strong); }
+.contact dl { margin: 0; display: grid; }
+.contact dl > div { border-top: 1px solid var(--ink-line); padding-block: 16px; display: grid; gap: 4px; }
+.contact dd { margin: 0; font: 600 1.25rem/1.75rem var(--sans); letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.contact dd a { text-decoration: none; }
+.contact dd a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact a:focus-visible { outline-color: var(--on-ink); }
+
+footer { background: var(--canvas); }
+footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--text); font-size: 0.875rem; }
+
+@media (max-width: 959px) {
+  .hero .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .steps { grid-template-columns: 1fr; border-top: 0; }
+  .steps li, .steps li + li { padding: 16px 0 16px 20px; border-left: 1px solid var(--ink); }
+  .steps li + li { border-top: 1px solid var(--hairline); }
+}
+@media (max-width: 599px) {
+  nav a:not(.btn) { display: none; }
+  .domains { grid-template-columns: 1fr; }
+  .hero .wrap, .block .wrap, .contact .wrap { padding-block: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <b>Formadex</b><span>Consulting</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#domaines">Nos domaines</a>
+      <a href="#demarche">Démarche CSF</a>
+      <a class="btn primary sm" href="#contact">Nous contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="label">Maroc · International</p>
+        <h1>Former vos équipes, <em>développer</em> leurs compétences.</h1>
+        <p class="lede">Formation continue, conseil RH, e-learning et événements. Nous prenons en charge votre projet de l'analyse des besoins jusqu'au dossier de remboursement de la formation, notamment dans le cadre des Contrats Spéciaux de Formation (CSF).</p>
+        <div class="ctas">
+          <a class="btn primary" href="#contact">Demander une proposition</a>
+          <a class="btn secondary" href="#domaines">Voir nos domaines</a>
+        </div>
+      </div>
+      <aside class="panel" aria-label="Nos publics">
+        <p class="label">Nous accompagnons</p>
+        <ul>
+          <li><small>Plans de formation, séminaires, coaching</small>Entreprises</li>
+          <li><small>Formation des agents, conduite du changement</small>Administrations</li>
+          <li><small>Renforcement des capacités</small>Associations &amp; coopératives</li>
+          <li><small>Langues, certifications, concours, soutien scolaire</small>Particuliers</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block soft" id="domaines">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Nos domaines</p>
+        <h2>Quatre pôles, un seul interlocuteur</h2>
+        <p>Pour les entreprises, les administrations, les associations, les coopératives et les particuliers, au Maroc comme à l'étranger.</p>
+      </div>
+      <div class="domains">
+        <article class="domain">
+          <p class="label">Pôle 1</p>
+          <h3>Formation et compétences</h3>
+          <ul>
+            <li>Formation continue, professionnelle et perfectionnement, en intra et en inter-entreprises</li>
+            <li>Séminaires, ateliers, conférences, journées d'études et webinaires</li>
+            <li>Ingénierie de formation et ingénierie pédagogique</li>
+            <li>Coaching individuel et collectif, développement personnel et leadership</li>
+            <li>Préparation aux examens, concours et certifications professionnelles</li>
+            <li>Soutien scolaire, accompagnement éducatif et cours de langues</li>
+          </ul>
+        </article>
+        <article class="domain">
+          <p class="label">Pôle 2</p>
+          <h3>Conseil et accompagnement RH</h3>
+          <ul>
+            <li>Conseil en gestion des ressources humaines, en organisation et en management</li>
+            <li>Évaluation des compétences, bilan de compétences et assessment</li>
+            <li>Accompagnement au recrutement</li>
+            <li>Conduite du changement</li>
+            <li>Transformation digitale des organisations</li>
+          </ul>
+        </article>
+        <article class="domain">
+          <p class="label">Pôle 3</p>
+          <h3>Digital et e-learning</h3>
+          <ul>
+            <li>Plateformes e-learning, LMS, marketplace de formations et applications mobiles</li>
+            <li>Production de contenus pédagogiques : vidéos, cours en ligne, podcasts, livres et guides</li>
+            <li>Abonnements, licences et services éducatifs en ligne</li>
+            <li>Chaînes et contenus éducatifs sur les réseaux sociaux</li>
+            <li>Logiciel SaaS de gestion de la formation et des talents</li>
+          </ul>
+        </article>
+        <article class="domain">
+          <p class="label">Pôle 4</p>
+          <h3>Événements, espaces et partenariats</h3>
+          <ul>
+            <li>Salons et forums de l'éducation, de l'emploi et de la formation</li>
+            <li>Location de salles de formation et coworking pédagogique</li>
+            <li>Matériel, outils et supports pédagogiques, import et export</li>
+            <li>Partenariats et franchises avec écoles, universités et organismes de formation</li>
+            <li>Mise en relation entre formateurs, apprenants et organismes</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="demarche">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Notre démarche</p>
+        <h2>Votre plan de formation, du besoin au remboursement</h2>
+        <p>Nous montons avec vous le plan de formation et le dossier de financement, pour que votre budget formation soit utilisé et remboursé dans les règles.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n">ÉTAPE 1</span>
+          <h3>Analyse des besoins</h3>
+          <p>Entretiens avec la direction et les managers, cartographie des compétences à développer.</p>
+        </li>
+        <li>
+          <span class="n">ÉTAPE 2</span>
+          <h3>Plan de formation</h3>
+          <p>Actions, publics, calendrier et budget, validés avec vous.</p>
+        </li>
+        <li>
+          <span class="n">ÉTAPE 3</span>
+          <h3>Dossier de financement</h3>
+          <p>Montage du dossier dans le cadre des CSF avant le démarrage des actions.</p>
+        </li>
+        <li>
+          <span class="n">ÉTAPE 4</span>
+          <h3>Réalisation</h3>
+          <p>En présentiel, à distance ou en blended, en intra ou en inter-entreprises.</p>
+        </li>
+        <li>
+          <span class="n">ÉTAPE 5</span>
+          <h3>Évaluation et remboursement</h3>
+          <p>Évaluation des acquis, bilan remis à la direction et pièces de remboursement.</p>
+        </li>
+      </ol>
+      <div class="formats" aria-label="Formats proposés">
+        <span>Intra-entreprise</span>
+        <span>Inter-entreprises</span>
+        <span>Webinaires</span>
+        <span>E-learning</span>
+        <span>Coaching individuel</span>
+        <span>Coaching d'équipe</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Contact</p>
+        <h2>Parlons de votre projet</h2>
+        <p>Dites-nous qui vous souhaitez former, sur quels sujets et dans quels délais. Nous revenons vers vous avec une proposition et, si votre entreprise y est éligible, le montage du dossier CSF.</p>
+      </div>
+      <dl>
+        <div><dt class="label">Ventes et devis</dt><dd><a href="mailto:sales@formadex-consulting.com">sales@formadex-consulting.com</a></dd></div>
+        <div><dt class="label">Contacts directs</dt><dd><a href="mailto:i.fouad@formadex-consulting.com">i.fouad@formadex-consulting.com</a></dd><dd><a href="mailto:b.khalid@formadex-consulting.com">b.khalid@formadex-consulting.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Formadex Consulting · formadex-consulting.com</span>
+  </div>
+</footer>
