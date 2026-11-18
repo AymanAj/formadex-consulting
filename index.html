@@ -4,39 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formadex Consulting</title>
-<meta name="description" content="Formation continue, conseil RH, e-learning et événements pour les entreprises, administrations, associations, coopératives et particuliers, au Maroc et à l'étranger.">
+<meta name="description" content="Formation continue, conseil RH, e-learning et événements pour les entreprises, administrations, associations, coopératives et particuliers, partout au Maroc, jusque dans les villages, et en Afrique.">
 <meta property="og:title" content="Formadex Consulting">
-<meta property="og:description" content="Formation continue, conseil RH, e-learning et montage des dossiers CSF, au Maroc et à l'international.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&h=630&q=75">
+<meta property="og:description" content="Formation, conseil RH et e-learning au Maroc et en Afrique, des grandes villes jusqu'aux villages.">
+<meta property="og:image" content="https://images.pexels.com/photos/30336520/pexels-photo-30336520.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#6050DC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Design: Vercel-inspired DESIGN.md tokens (VoltAgent/awesome-design-md); motion per Emil Kowalski's design-engineering rules.
-   Layout: sticky blurred nav; hero text + auto slider; marquee; tabbed service areas; drag carousel; scroll-filled process; parallax band; FAQ; dark contact. */
+/* Brand: black is the main colour; Bleu Majorelle (Jardin Majorelle, Marrakech) is the single accent.
+   Type: Plus Jakarta Sans, 800 for headings. Motion follows Emil Kowalski's rules (custom ease-out, press scale, hover gated to fine pointers).
+   Layout: sticky blurred nav; hero + photo slider; marquee; villages bento; tabbed service areas; drag carousel; scroll-filled process; parallax band; FAQ; dark contact. */
 :root {
   --canvas: #FFFFFF;
-  --canvas-soft: #FAFAFA;
-  --canvas-soft-2: #F5F5F5;
-  --ink: #171717;
-  --ink-2: #262626;
-  --ink-line: #2E2E2E;
+  --canvas-soft: #F8F8FB;
+  --canvas-soft-2: #F1F1F6;
+  --ink: #141414;
+  --ink-2: #242424;
+  --ink-line: #2F2F2F;
   --on-ink: #FFFFFF;
-  --text: #4D4D4D;
-  --mute: #888888;
-  --hairline: #EBEBEB;
-  --hairline-strong: #A1A1A1;
-  --ring: inset 0 0 0 1px #00000014;
-  --e3: 0 2px 2px #0000000A, 0 8px 8px -8px #0000000A, inset 0 0 0 1px #00000014;
-  --e4: 0 2px 2px #0000000A, 0 8px 16px -4px #0000000A, inset 0 0 0 1px #00000014;
-  --e5: 0 1px 1px #00000005, 0 8px 16px -4px #0000000A, 0 24px 32px -8px #0000000F, inset 0 0 0 1px #00000014;
+  --text: #4A4A55;
+  --mute: #7C7C88;
+  --hairline: #E8E8EF;
+  --hairline-strong: #A3A3AE;
+  --accent: #6050DC;          /* Bleu Majorelle, 5.7:1 on white */
+  --accent-hover: #4E3FC8;
+  --accent-soft: #EFEDFD;
+  --accent-ink: #3E30B0;
+  --accent-on-dark: #ABA2F7;
+  --ring: inset 0 0 0 1px #14141414;
+  --e3: 0 2px 2px #0000000A, 0 8px 8px -8px #0000000A, inset 0 0 0 1px #14141414;
+  --e4: 0 2px 2px #0000000A, 0 8px 16px -4px #0000000A, inset 0 0 0 1px #14141414;
+  --e5: 0 1px 1px #00000005, 0 8px 16px -4px #0000000A, 0 24px 40px -12px #3E30B026, inset 0 0 0 1px #14141414;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --header-h: 64px;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --header-h: 68px;
 }
 
 /* Lenis smooth scroll base styles */
@@ -45,93 +52,100 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 * { box-sizing: border-box; }
-::selection { background: var(--ink); color: var(--canvas-soft); }
+::selection { background: var(--accent); color: var(--on-ink); }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font: 400 1rem/1.5 var(--sans);
+  font: 400 1rem/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
-h1, h2, h3 { font-weight: 600; margin: 0; text-wrap: balance; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 .wrap {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding-left: max(clamp(16px, 4vw, 24px), env(safe-area-inset-left, 0px));
-  padding-right: max(clamp(16px, 4vw, 24px), env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(16px, 4vw, 32px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 32px), env(safe-area-inset-right, 0px));
 }
 .label {
-  font: 400 0.75rem/1rem var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text);
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.75rem; line-height: 1rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent);
 }
-.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.label::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: currentColor; }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 10px 20px; border: 0; border-radius: 100px;
-  font: 500 1rem/1.5 var(--sans); text-decoration: none; cursor: pointer;
-  transition: transform 160ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+  min-height: 48px; padding: 12px 22px; border: 0; border-radius: 100px;
+  font: 700 0.9375rem/1.5 var(--sans); letter-spacing: -0.01em; text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
 }
 .btn:active { transform: scale(0.97); }
 .btn .icon { transition: transform 200ms var(--ease-out); }
-.btn.sm { min-height: 34px; padding: 6px 14px; font-size: 0.875rem; line-height: 1.25rem; }
-.btn.primary { background: var(--ink); color: var(--on-ink); }
+.btn.sm { min-height: 38px; padding: 8px 16px; font-size: 0.875rem; }
+.btn.primary { background: var(--accent); color: var(--on-ink); box-shadow: 0 8px 20px -8px #6050DC99; }
 .btn.secondary { background: var(--canvas); color: var(--ink); box-shadow: var(--ring); }
 .btn.light { background: var(--on-ink); color: var(--ink); }
 .icon-btn {
-  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
   border: 0; border-radius: 9999px; background: var(--canvas); color: var(--ink);
   box-shadow: var(--ring); cursor: pointer;
-  transition: transform 160ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, opacity 150ms ease;
 }
 .icon-btn:active { transform: scale(0.95); }
 .icon-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .btn.primary:hover { opacity: 0.86; }
-  .btn.secondary:hover, .icon-btn:not(:disabled):hover { background: var(--canvas-soft-2); }
-  .btn.light:hover { opacity: 0.9; }
-  .btn:hover .icon { transform: translateX(2px); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.secondary:hover { background: var(--canvas-soft-2); }
+  .icon-btn:not(:disabled):hover { background: var(--accent); color: var(--on-ink); }
+  .btn.light:hover { background: var(--accent-soft); }
+  .btn:hover .icon { transform: translateX(3px); }
 }
 
 /* ---------- Header ---------- */
 .top {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, 0.82);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
-  backdrop-filter: saturate(180%) blur(12px);
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color 200ms ease;
 }
 .top.is-scrolled { border-bottom-color: var(--hairline); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
-.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
-.brand b { font: 600 1.25rem/1 var(--sans); letter-spacing: -0.04em; }
-.brand span { font: 400 0.75rem/1 var(--mono); color: var(--text); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand .mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--ink); color: var(--on-ink); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.04em;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.brand b { font-weight: 800; font-size: 1.25rem; line-height: 1; letter-spacing: -0.04em; }
+.brand b span { color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a:not(.btn) {
   text-decoration: none; color: var(--text);
-  font-size: 0.875rem; letter-spacing: -0.02em;
+  font-size: 0.875rem; font-weight: 600;
   padding: 8px 12px; border-radius: 9999px;
   transition: background-color 150ms ease, color 150ms ease;
 }
-@media (hover: hover) and (pointer: fine) { .nav a:not(.btn):hover { background: var(--canvas-soft-2); color: var(--ink); } }
+@media (hover: hover) and (pointer: fine) { .nav a:not(.btn):hover { background: var(--accent-soft); color: var(--accent-ink); } }
 .nav .btn { margin-left: 8px; }
 .menu-btn { display: none; }
-.menu-btn span { position: absolute; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 200ms var(--ease-out); }
-.menu-btn span:first-child { transform: translateY(-3px); }
-.menu-btn span:last-child { transform: translateY(3px); }
+.menu-btn span { position: absolute; width: 16px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 200ms var(--ease-out); }
+.menu-btn span:first-child { transform: translateY(-3.5px); }
+.menu-btn span:last-child { transform: translateY(3.5px); }
 .menu-btn[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
 .mobile-nav {
@@ -139,32 +153,38 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   background: var(--canvas); border-bottom: 1px solid var(--hairline); box-shadow: 0 16px 32px -16px #0000001F;
   padding-block: 8px 20px;
   opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none;
-  transition: opacity 200ms ease, transform 200ms var(--ease-out), visibility 0s linear 200ms;
+  transition: opacity 150ms ease, transform 150ms var(--ease-out), visibility 0s linear 150ms;
 }
-.mobile-nav.is-open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity 200ms ease, transform 200ms var(--ease-out); }
+.mobile-nav.is-open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity 220ms ease, transform 220ms var(--ease-out); }
 .mobile-nav .wrap { display: grid; gap: 4px; height: auto; }
-.mobile-nav a:not(.btn) { padding: 12px 0; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.mobile-nav a:not(.btn) { padding: 12px 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid var(--hairline); }
 .mobile-nav .btn { margin-top: 12px; }
 
 /* ---------- Hero ---------- */
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 72px 88px; }
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; width: 720px; height: 720px; right: -200px; top: -260px;
+  background: radial-gradient(closest-side, #6050DC1F, #6050DC00); pointer-events: none;
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 64px 88px; }
 .hero-text { display: grid; gap: 24px; justify-items: start; min-width: 0; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 4px 12px 4px 8px; border-radius: 9999px; background: var(--canvas-soft); box-shadow: var(--ring);
-  font-size: 0.8125rem; color: var(--text);
+  padding: 6px 14px 6px 8px; border-radius: 9999px; background: var(--accent-soft);
+  font-size: 0.8125rem; font-weight: 600; color: var(--accent-ink);
 }
-.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px #17171714; }
-.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4rem); line-height: 1.02; letter-spacing: -0.055em; }
-.hero h1 em { font-style: normal; color: var(--mute); }
-.hero .lede { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); max-width: 54ch; }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #6050DC33; }
+.hero h1 { font-size: clamp(2.6rem, 5.8vw, 4.4rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.045em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { font-size: 1.125rem; line-height: 1.75; color: var(--text); max-width: 54ch; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; font-size: 0.875rem; color: var(--text); }
+.ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; font-size: 0.875rem; font-weight: 500; color: var(--text); }
 .ticks li { display: inline-flex; align-items: center; gap: 6px; }
+.ticks .icon { color: var(--accent); }
 
 .slider { position: relative; min-width: 0; }
 .slides {
-  position: relative; aspect-ratio: 6 / 5; border-radius: 16px; overflow: hidden;
+  position: relative; aspect-ratio: 6 / 5; border-radius: 20px; overflow: hidden;
   background: var(--canvas-soft-2); box-shadow: var(--e5); touch-action: pan-y;
 }
 .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 800ms ease; }
@@ -174,25 +194,26 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .slide figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   display: flex; justify-content: space-between; align-items: end; gap: 12px;
-  padding: 56px 20px 18px; color: #FFFFFF;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
-  font-weight: 500; letter-spacing: -0.02em;
+  padding: 64px 22px 20px; color: #FFFFFF;
+  background: linear-gradient(to top, rgba(10, 8, 30, 0.7), rgba(10, 8, 30, 0));
+  font-weight: 700; letter-spacing: -0.02em;
 }
-.slide figcaption span { font: 400 0.75rem/1rem var(--mono); opacity: 0.8; }
+.slide figcaption span { font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
 .chip {
   position: absolute; z-index: 2; top: 16px;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 14px; border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: var(--e4); font-size: 0.8125rem; font-weight: 500; color: var(--ink);
+  background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: var(--e4); font-size: 0.8125rem; font-weight: 700; color: var(--ink);
 }
+.chip .icon { color: var(--accent); }
 .chip.one { left: 16px; }
 .chip.two { right: 16px; }
 .slider-ui { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
 .bars { display: flex; gap: 6px; flex: 1; min-width: 0; }
 .bar { flex: 1; height: 28px; display: flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
-.bar span { display: block; width: 100%; height: 3px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.bar span { display: block; width: 100%; height: 4px; border-radius: 4px; background: var(--hairline); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .bar.is-active i { animation: fill 6s linear forwards; }
 .slider.is-paused .bar.is-active i { animation-play-state: paused; }
 @keyframes fill { to { transform: scaleX(1); } }
@@ -200,29 +221,45 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 /* ---------- Marquee ---------- */
 .marquee {
-  overflow: hidden; border-block: 1px solid var(--hairline); background: var(--canvas-soft);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  overflow: hidden; background: var(--ink); color: var(--on-ink);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
-.marquee-group { display: flex; align-items: center; gap: 36px; padding: 18px 36px 18px 0; }
-.marquee-group span { font-weight: 500; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
-.marquee-group i { width: 6px; height: 6px; background: var(--hairline-strong); transform: rotate(45deg); flex: none; }
+.marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; }
+.marquee-group { display: flex; align-items: center; gap: 32px; padding: 20px 32px 20px 0; }
+.marquee-group span { font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap; }
+.marquee-group i { width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (hover: hover) and (pointer: fine) { .marquee:hover .marquee-track { animation-play-state: paused; } }
 
 /* ---------- Sections ---------- */
-.block .wrap { padding-block: 104px; display: grid; gap: 48px; }
-.block.soft { background: var(--canvas-soft); border-bottom: 1px solid var(--hairline); }
-.head { display: grid; gap: 12px; max-width: 64ch; }
-.head h2 { font-size: clamp(1.875rem, 3.8vw, 2.5rem); line-height: 1.15; letter-spacing: -0.045em; }
-.head p { font-size: 1.125rem; line-height: 1.75rem; color: var(--text); }
+.block .wrap { padding-block: 112px; display: grid; gap: 48px; }
+.block.soft { background: var(--canvas-soft); border-block: 1px solid var(--hairline); }
+.head { display: grid; gap: 14px; max-width: 66ch; justify-items: start; }
+.head h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.04em; }
+.head p { font-size: 1.125rem; line-height: 1.7; color: var(--text); }
 .head-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+
+/* Villages bento */
+.villages { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; }
+.tags li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 9999px; background: var(--canvas); box-shadow: var(--ring); font-size: 0.875rem; font-weight: 600; }
+.tags li::before { content: ""; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 220px 220px 200px; gap: 12px; }
+.bento figure { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--canvas-soft-2); }
+.bento figure:nth-child(1) { grid-row: span 2; }
+.bento figure:nth-child(4) { grid-column: span 2; }
+.bento img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bento figure:hover img { transform: scale(1.04); } }
+.bento figcaption {
+  position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94); font-size: 0.75rem; font-weight: 700; color: var(--ink);
+}
 
 /* Tabs */
 .tabs-shell { display: grid; gap: 32px; }
 .tabs {
-  position: relative; display: inline-flex; gap: 4px; padding: 4px; justify-self: start; max-width: 100%;
+  position: relative; display: inline-flex; gap: 4px; padding: 5px; justify-self: start; max-width: 100%;
   background: var(--canvas); box-shadow: var(--ring); border-radius: 9999px;
   overflow-x: auto; scrollbar-width: none;
 }
@@ -230,23 +267,23 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .tab {
   position: relative; z-index: 1; flex: none;
   padding: 10px 18px; border: 0; border-radius: 9999px; background: none; cursor: pointer;
-  font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.02em; color: var(--text); white-space: nowrap;
+  font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); white-space: nowrap;
   transition: color 200ms ease;
 }
 .tab[aria-selected="true"] { color: var(--on-ink); }
-@media (hover: hover) and (pointer: fine) { .tab[aria-selected="false"]:hover { color: var(--ink); } }
-.tab-indicator { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9999px; background: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .tab[aria-selected="false"]:hover { color: var(--accent-ink); } }
+.tab-indicator { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 9999px; background: var(--accent); box-shadow: 0 6px 14px -6px #6050DCAA; }
 .tabs.is-ready .tab-indicator { transition: transform 300ms var(--ease-out), width 300ms var(--ease-out); }
 .tabpanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .tabpanel[hidden] { display: none; }
-.tabpanel figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--canvas-soft-2); box-shadow: var(--e3); }
+.tabpanel figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--canvas-soft-2); box-shadow: var(--e3); }
 .tabpanel figure img { width: 100%; height: 100%; object-fit: cover; }
 .copy { display: grid; gap: 16px; align-content: start; justify-items: start; min-width: 0; }
-.copy h3 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.04em; }
-.copy > p { font-size: 1.0625rem; line-height: 1.65; color: var(--text); }
+.copy h3 { font-size: 1.875rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; }
+.copy > p { font-size: 1.0625rem; line-height: 1.7; color: var(--text); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.list li { position: relative; padding-left: 22px; color: var(--text); }
-.list li::before { content: ""; position: absolute; left: 3px; top: 0.6em; width: 6px; height: 6px; background: var(--ink); transform: rotate(45deg); }
+.list li { position: relative; padding-left: 24px; color: var(--text); }
+.list li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); }
 
 /* Carousel */
 .carousel { display: grid; gap: 24px; min-width: 0; }
@@ -258,45 +295,43 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .track::-webkit-scrollbar { display: none; }
 .track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .fcard { scroll-snap-align: start; display: grid; gap: 14px; align-content: start; }
-.fcard figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--canvas-soft-2); }
+.fcard figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--canvas-soft-2); }
 .fcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); pointer-events: none; -webkit-user-drag: none; }
 @media (hover: hover) and (pointer: fine) { .fcard:hover img { transform: scale(1.04); } }
 .fcard .tag {
-  position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.92); font: 400 0.6875rem/1rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+  position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink);
 }
-.fcard h3 { font-size: 1.125rem; line-height: 1.5rem; letter-spacing: -0.02em; }
-.fcard p { font-size: 0.875rem; line-height: 1.25rem; letter-spacing: -0.01em; color: var(--text); margin-top: -8px; }
-.track-progress { height: 2px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
-.track-progress i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0.3); transition: transform 150ms linear; }
+.fcard h3 { font-size: 1.125rem; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; }
+.fcard p { font-size: 0.875rem; line-height: 1.5; color: var(--text); margin-top: -8px; }
+.track-progress { height: 3px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
+.track-progress i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0.3); transition: transform 150ms linear; }
 .carousel-nav { display: flex; gap: 8px; }
 
 /* Process */
 .steps-wrap { position: relative; }
 .steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.rail { position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--hairline); }
-.rail i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; }
-.steps li { position: relative; padding: 36px 24px 0 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rail { position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--hairline); }
+.rail i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; }
+.steps li { position: relative; padding: 40px 24px 0 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .steps li::before {
-  content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--ink); box-shadow: 0 0 0 4px var(--canvas-soft);
+  content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 5px var(--canvas-soft);
   transition: background-color 200ms ease, box-shadow 200ms ease;
 }
-.steps.js-steps li:not(.is-on)::before { background: var(--canvas); box-shadow: inset 0 0 0 2px var(--hairline-strong), 0 0 0 4px var(--canvas-soft); }
-.steps .n { font: 400 0.75rem/1rem var(--mono); color: var(--text); }
-.steps h3 { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.03em; }
-.steps p { font-size: 0.875rem; line-height: 1.25rem; letter-spacing: -0.01em; color: var(--text); }
-.pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.pills span { background: var(--canvas); box-shadow: var(--ring); border-radius: 9999px; padding: 6px 14px; font-size: 0.875rem; letter-spacing: -0.02em; color: var(--text); }
+.steps.js-steps li:not(.is-on)::before { background: var(--canvas); box-shadow: inset 0 0 0 2px var(--hairline-strong), 0 0 0 5px var(--canvas-soft); }
+.steps .n { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); }
+.steps h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 800; letter-spacing: -0.025em; }
+.steps p { font-size: 0.9rem; line-height: 1.55; color: var(--text); }
 
 /* Parallax band */
 .band { position: relative; overflow: hidden; isolation: isolate; color: #FFFFFF; background: var(--ink); }
 .band img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; z-index: -2; }
-.band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.45) 60%, rgba(10, 10, 10, 0.2) 100%); }
-.band .wrap { padding-block: 136px; display: grid; gap: 20px; justify-items: start; }
-.band .label { color: rgba(255, 255, 255, 0.72); }
-.band h2 { font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; letter-spacing: -0.05em; max-width: 18ch; }
-.band p { font-size: 1.125rem; line-height: 1.75rem; color: rgba(255, 255, 255, 0.82); max-width: 52ch; }
+.band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 10, 32, 0.86) 0%, rgba(12, 10, 32, 0.5) 60%, rgba(12, 10, 32, 0.2) 100%); }
+.band .wrap { padding-block: 144px; display: grid; gap: 20px; justify-items: start; }
+.band .label { color: var(--accent-on-dark); }
+.band h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.045em; max-width: 16ch; }
+.band p { font-size: 1.125rem; line-height: 1.75; color: rgba(255, 255, 255, 0.84); max-width: 54ch; }
 
 /* FAQ */
 .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
@@ -305,67 +340,73 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .faq-q {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 22px 0; border: 0; background: none; cursor: pointer; text-align: left;
-  font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: -0.02em; color: var(--ink);
+  font-size: 1.125rem; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
 }
 .faq-q .plus {
-  display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%;
-  box-shadow: var(--ring); transition: transform 250ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%;
+  box-shadow: var(--ring); transition: transform 250ms var(--ease-out), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
 }
-.faq-q[aria-expanded="true"] .plus { transform: rotate(45deg); background: var(--ink); color: var(--on-ink); }
-.faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 300ms var(--ease-out), visibility 0s linear 300ms; }
+.faq-q[aria-expanded="true"] .plus { transform: rotate(45deg); background: var(--accent); color: var(--on-ink); box-shadow: none; }
+.faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 250ms var(--ease-out), visibility 0s linear 250ms; }
 .faq-a > div { overflow: hidden; }
-.faq-a p { padding: 0 48px 22px 0; color: var(--text); line-height: 1.65; opacity: 0; transition: opacity 200ms ease; }
+.faq-a p { padding: 0 48px 22px 0; color: var(--text); line-height: 1.7; opacity: 0; transition: opacity 150ms ease; }
 .faq-item.is-open .faq-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 300ms var(--ease-out); }
 .faq-item.is-open .faq-a p { opacity: 1; transition: opacity 250ms ease 60ms; }
 
 /* Contact */
-.contact { background: var(--ink); color: var(--on-ink); }
-.contact .wrap { padding-block: 104px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.contact .head { justify-items: start; }
-.contact .label, .contact .head p { color: var(--hairline-strong); }
+.contact { background: var(--ink); color: var(--on-ink); position: relative; overflow: hidden; isolation: isolate; }
+.contact::before {
+  content: ""; position: absolute; z-index: -1; width: 640px; height: 640px; left: -220px; bottom: -320px;
+  background: radial-gradient(closest-side, #6050DC59, #6050DC00); pointer-events: none;
+}
+.contact .wrap { padding-block: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.contact .label { color: var(--accent-on-dark); }
+.contact .head p { color: #B9B9C6; }
 .contact .head .btn { margin-top: 12px; }
 .mails { margin: 0; display: grid; }
 .mails > div { border-top: 1px solid var(--ink-line); padding-block: 18px; display: grid; gap: 6px; }
 .mails > div:last-child { border-bottom: 1px solid var(--ink-line); }
+.mails dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9AA8; }
 .mails dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.mails a { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
-@media (hover: hover) and (pointer: fine) { .mails a:hover { text-decoration: underline; text-underline-offset: 4px; } }
-.contact :focus-visible { outline-color: var(--on-ink); }
+.mails a { font-size: 1.25rem; line-height: 1.6; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+@media (hover: hover) and (pointer: fine) { .mails a:hover { color: var(--accent-on-dark); } }
+.contact :focus-visible { outline-color: var(--accent-on-dark); }
 .copy-btn {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
-  padding: 6px 12px; border: 0; border-radius: 9999px; background: var(--ink-2); color: var(--on-ink); cursor: pointer;
-  font-size: 0.8125rem; font-weight: 500;
+  padding: 7px 13px; border: 0; border-radius: 9999px; background: var(--ink-2); color: var(--on-ink); cursor: pointer;
+  font-size: 0.8125rem; font-weight: 700;
   transition: transform 160ms var(--ease-out), background-color 150ms ease;
 }
 .copy-btn:active { transform: scale(0.96); }
-@media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: var(--ink-line); } }
+@media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: var(--accent); } }
 .copy-btn span { transition: filter 200ms ease, opacity 200ms ease; }
 .copy-btn.is-swapping span { filter: blur(2px); opacity: 0.4; }
 
-footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--text); font-size: 0.875rem; }
+footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--text); font-size: 0.875rem; font-weight: 500; }
 footer a { text-decoration: none; }
-@media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--ink); } }
+@media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--accent); } }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 959px) {
-  .hero .wrap, .tabpanel, .faq-grid, .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .hero .wrap { padding-block: 48px 72px; }
+@media (max-width: 1023px) {
+  .hero .wrap, .tabpanel, .faq-grid, .contact .wrap, .villages { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero .wrap { padding-block: 40px 72px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
-  .rail { top: 0; bottom: 0; left: 5px; right: auto; width: 2px; height: auto; }
+  .rail { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
   .rail i { transform-origin: top; }
-  .steps li { padding: 0 0 32px 36px; }
+  .steps li { padding: 0 0 32px 40px; }
   .steps li:last-child { padding-bottom: 0; }
   .track { grid-auto-columns: clamp(240px, 42%, 320px); }
 }
-@media (max-width: 759px) {
+@media (max-width: 799px) {
   .nav { display: none; }
   .menu-btn { display: inline-grid; position: relative; }
 }
 @media (max-width: 599px) {
   .block .wrap, .contact .wrap { padding-block: 72px; }
-  .band .wrap { padding-block: 96px; }
+  .band .wrap { padding-block: 104px; }
   .chip.two { display: none; }
   .track { grid-auto-columns: 78%; }
+  .bento { grid-template-rows: 180px 180px 160px; gap: 8px; }
   .faq-a p { padding-right: 0; }
   .mails dd { flex-wrap: wrap; }
 }
@@ -373,7 +414,7 @@ footer a { text-decoration: none; }
   .marquee-track { animation: none; }
   .slide img, .slide.is-active img { transform: none; transition: none; }
   .bar.is-active i { animation: none; transform: scaleX(1); }
-  .fcard img { transition: none; }
+  .fcard img, .bento img { transition: none; }
 }
 </style>
 </head>
@@ -382,9 +423,11 @@ footer a { text-decoration: none; }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Formadex Consulting, retour en haut">
-      <b>Formadex</b><span>Consulting</span>
+      <span class="mark" aria-hidden="true">F</span>
+      <b>Formadex<span>.</span></b>
     </a>
     <nav class="nav" aria-label="Navigation principale">
+      <a href="#territoires">Territoires</a>
       <a href="#domaines">Domaines</a>
       <a href="#formats">Formats</a>
       <a href="#demarche">Démarche CSF</a>
@@ -397,6 +440,7 @@ footer a { text-decoration: none; }
   </div>
   <div class="mobile-nav" id="mobile-nav">
     <div class="wrap">
+      <a href="#territoires">Territoires</a>
       <a href="#domaines">Domaines</a>
       <a href="#formats">Formats</a>
       <a href="#demarche">Démarche CSF</a>
@@ -411,9 +455,9 @@ footer a { text-decoration: none; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <p class="eyebrow"><i></i>Formation · Conseil RH · E-learning</p>
+        <p class="eyebrow"><i></i>Maroc · Afrique · International</p>
         <h1>Former vos équipes, <em>développer</em> leurs compétences.</h1>
-        <p class="lede">Formation continue, conseil RH, e-learning et événements, au Maroc et à l'international. Nous suivons votre projet de l'analyse des besoins jusqu'au dossier de remboursement, notamment dans le cadre des Contrats Spéciaux de Formation (CSF).</p>
+        <p class="lede">Formation continue, conseil RH, e-learning et événements, des grandes villes du Maroc jusqu'aux villages. Nous suivons votre projet de l'analyse des besoins jusqu'au dossier de remboursement, notamment dans le cadre des Contrats Spéciaux de Formation (CSF).</p>
         <div class="ctas">
           <a class="btn primary" href="#contact">Demander une proposition <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <a class="btn secondary" href="#domaines">Voir nos domaines</a>
@@ -421,27 +465,27 @@ footer a { text-decoration: none; }
         <ul class="ticks">
           <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Ingénierie de formation</li>
           <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Dossiers CSF</li>
-          <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Présentiel et à distance</li>
+          <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Villes et milieu rural</li>
         </ul>
       </div>
 
       <div class="slider" aria-roledescription="carrousel" aria-label="Nos formations en images">
         <div class="slides">
           <figure class="slide is-active">
-            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Formateur animant une session devant des participants équipés d'ordinateurs portables" fetchpriority="high">
-            <figcaption>Formation intra-entreprise <span>01 / 04</span></figcaption>
+            <img src="https://images.pexels.com/photos/30336520/pexels-photo-30336520.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1000&fit=crop" width="1200" height="1000" alt="Participants réunis pour un atelier dans une salle au sol en zellige, à Rabat" fetchpriority="high">
+            <figcaption>Séminaires et ateliers <span>01 / 04</span></figcaption>
           </figure>
           <figure class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Séminaire dans une salle équipée d'un écran de projection" decoding="async">
-            <figcaption>Séminaires et journées d'études <span>02 / 04</span></figcaption>
+            <img src="https://images.pexels.com/photos/31747999/pexels-photo-31747999.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1000&fit=crop" width="1200" height="1000" alt="Enseignante donnant un cours en plein air à des enfants, sous les arbres d'un village" decoding="async">
+            <figcaption>Formation en milieu rural <span>02 / 04</span></figcaption>
           </figure>
           <figure class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Intervenant sur scène devant un large public" decoding="async">
-            <figcaption>Conférences et forums <span>03 / 04</span></figcaption>
+            <img src="https://images.pexels.com/photos/30434623/pexels-photo-30434623.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1000&fit=crop" width="1200" height="1000" alt="Séance d'étude dans une maison traditionnelle marocaine à Rabat" decoding="async">
+            <figcaption>Journées d'études <span>03 / 04</span></figcaption>
           </figure>
           <figure class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&h=1000&q=75" width="1200" height="1000" alt="Animateur d'atelier présentant devant un groupe de participants" decoding="async">
-            <figcaption>Ateliers pratiques <span>04 / 04</span></figcaption>
+            <img src="https://images.pexels.com/photos/8761560/pexels-photo-8761560.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1000&fit=crop" width="1200" height="1000" alt="Formatrice présentant devant un écran de projection, micro à la main" decoding="async">
+            <figcaption>Formation en entreprise <span>04 / 04</span></figcaption>
           </figure>
         </div>
         <p class="chip one"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Montage du dossier CSF</p>
@@ -466,13 +510,37 @@ footer a { text-decoration: none; }
   <div class="marquee" aria-label="Publics et formats">
     <div class="marquee-track">
       <div class="marquee-group">
-        <span>Entreprises</span><i></i><span>Administrations</span><i></i><span>Associations</span><i></i><span>Coopératives</span><i></i><span>Particuliers</span><i></i><span>Intra-entreprise</span><i></i><span>Inter-entreprises</span><i></i><span>Webinaires</span><i></i><span>E-learning</span><i></i><span>Coaching</span><i></i><span>Certifications</span><i></i><span>Dossiers CSF</span><i></i>
+        <span>Entreprises</span><i></i><span>Administrations</span><i></i><span>Associations</span><i></i><span>Coopératives</span><i></i><span>Particuliers</span><i></i><span>Milieu rural</span><i></i><span>Intra-entreprise</span><i></i><span>Inter-entreprises</span><i></i><span>Webinaires</span><i></i><span>E-learning</span><i></i><span>Coaching</span><i></i><span>Certifications</span><i></i><span>Dossiers CSF</span><i></i>
       </div>
       <div class="marquee-group" aria-hidden="true">
-        <span>Entreprises</span><i></i><span>Administrations</span><i></i><span>Associations</span><i></i><span>Coopératives</span><i></i><span>Particuliers</span><i></i><span>Intra-entreprise</span><i></i><span>Inter-entreprises</span><i></i><span>Webinaires</span><i></i><span>E-learning</span><i></i><span>Coaching</span><i></i><span>Certifications</span><i></i><span>Dossiers CSF</span><i></i>
+        <span>Entreprises</span><i></i><span>Administrations</span><i></i><span>Associations</span><i></i><span>Coopératives</span><i></i><span>Particuliers</span><i></i><span>Milieu rural</span><i></i><span>Intra-entreprise</span><i></i><span>Inter-entreprises</span><i></i><span>Webinaires</span><i></i><span>E-learning</span><i></i><span>Coaching</span><i></i><span>Certifications</span><i></i><span>Dossiers CSF</span><i></i>
       </div>
     </div>
   </div>
+
+  <!-- Villages -->
+  <section class="block" id="territoires">
+    <div class="wrap villages">
+      <div class="head reveal">
+        <p class="label">Partout au Maroc</p>
+        <h2>Nous formons jusque dans les villages</h2>
+        <p>Nos formateurs se déplacent dans les villes, les communes rurales et les villages du Maroc, et au-delà en Afrique. Nous accompagnons les coopératives, les associations, les jeunes et les femmes en milieu rural, au plus près de leur quotidien.</p>
+        <ul class="tags">
+          <li>Coopératives agricoles et artisanales</li>
+          <li>Associations de développement local</li>
+          <li>Jeunes et femmes en milieu rural</li>
+          <li>Soutien scolaire et langues</li>
+        </ul>
+        <a class="btn primary" href="#contact">Organiser une formation dans votre région <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="bento">
+        <figure class="reveal-img"><img src="https://images.pexels.com/photos/31763369/pexels-photo-31763369.jpeg?auto=compress&cs=tinysrgb&w=900&h=1100&fit=crop" width="900" height="1100" alt="Enfants et adultes apprenant ensemble en plein air dans un village" loading="lazy" decoding="async"><figcaption>Apprendre ensemble</figcaption></figure>
+        <figure class="reveal-img"><img src="https://images.pexels.com/photos/13812743/pexels-photo-13812743.jpeg?auto=compress&cs=tinysrgb&w=700&h=560&fit=crop" width="700" height="560" alt="Femmes d'une coopérative marocaine préparant l'argan à la main" loading="lazy" decoding="async"><figcaption>Coopératives</figcaption></figure>
+        <figure class="reveal-img"><img src="https://images.pexels.com/photos/4314674/pexels-photo-4314674.jpeg?auto=compress&cs=tinysrgb&w=700&h=560&fit=crop" width="700" height="560" alt="Enfants d'un village découvrant un ordinateur portable en plein air" loading="lazy" decoding="async"><figcaption>Numérique pour tous</figcaption></figure>
+        <figure class="reveal-img"><img src="https://images.pexels.com/photos/6807646/pexels-photo-6807646.jpeg?auto=compress&cs=tinysrgb&w=1300&h=500&fit=crop" width="1300" height="500" alt="Village d'Aït Barka entre montagnes et vallées verdoyantes" loading="lazy" decoding="async"><figcaption>Villages de l'Atlas</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
   <!-- Domains (tabs) -->
   <section class="block soft" id="domaines">
@@ -488,19 +556,19 @@ footer a { text-decoration: none; }
           <button class="tab" role="tab" id="tab-1" aria-controls="pole-1" aria-selected="true">Formation</button>
           <button class="tab" role="tab" id="tab-2" aria-controls="pole-2" aria-selected="false" tabindex="-1">Conseil RH</button>
           <button class="tab" role="tab" id="tab-3" aria-controls="pole-3" aria-selected="false" tabindex="-1">Digital &amp; e-learning</button>
-          <button class="tab" role="tab" id="tab-4" aria-controls="pole-4" aria-selected="false" tabindex="-1">Événements &amp; espaces</button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="pole-4" aria-selected="false" tabindex="-1">Événements &amp; partenariats</button>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="pole-1" aria-labelledby="tab-1">
-          <figure><img src="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Formateur présentant à des collaborateurs dans un bureau moderne" loading="lazy" decoding="async"></figure>
+          <figure><img src="https://images.pexels.com/photos/8761552/pexels-photo-8761552.jpeg?auto=compress&cs=tinysrgb&w=1000&h=750&fit=crop" width="1000" height="750" alt="Formatrice animant une session au paperboard" loading="lazy" decoding="async"></figure>
           <div class="copy">
             <p class="label">Pôle 1</p>
             <h3>Formation et compétences</h3>
             <p>Des formations construites à partir de vos métiers et de vos objectifs, en présentiel comme à distance.</p>
             <ul class="list">
-              <li>Formation continue, professionnelle et perfectionnement, en intra et en inter-entreprises</li>
+              <li>Formation continue, formation professionnelle et perfectionnement, en intra et en inter-entreprises</li>
               <li>Séminaires, ateliers, conférences, journées d'études et webinaires</li>
-              <li>Ingénierie de formation et ingénierie pédagogique</li>
+              <li>Ingénierie de formation et pédagogique : analyse des besoins, plans de formation, dossiers de financement et de remboursement (CSF)</li>
               <li>Coaching individuel et collectif, développement personnel et leadership</li>
               <li>Préparation aux examens, concours et certifications professionnelles</li>
               <li>Soutien scolaire, accompagnement éducatif et cours de langues</li>
@@ -509,7 +577,7 @@ footer a { text-decoration: none; }
         </div>
 
         <div class="tabpanel" role="tabpanel" id="pole-2" aria-labelledby="tab-2" hidden>
-          <figure><img src="https://images.unsplash.com/photo-1758520144437-f068ecaf0d83?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Entretien de recrutement dans un bureau" loading="lazy" decoding="async"></figure>
+          <figure><img src="https://images.pexels.com/photos/20450980/pexels-photo-20450980.jpeg?auto=compress&cs=tinysrgb&w=1000&h=750&fit=crop" width="1000" height="750" alt="Échange entre deux professionnelles dans un bureau" loading="lazy" decoding="async"></figure>
           <div class="copy">
             <p class="label">Pôle 2</p>
             <h3>Conseil et accompagnement RH</h3>
@@ -525,14 +593,14 @@ footer a { text-decoration: none; }
         </div>
 
         <div class="tabpanel" role="tabpanel" id="pole-3" aria-labelledby="tab-3" hidden>
-          <figure><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Ordinateur portable et livre ouvert pour l'apprentissage en ligne" loading="lazy" decoding="async"></figure>
+          <figure><img src="https://images.pexels.com/photos/8154345/pexels-photo-8154345.jpeg?auto=compress&cs=tinysrgb&w=1000&h=750&fit=crop" width="1000" height="750" alt="Deux femmes travaillant sur ordinateur portable dans un bureau lumineux" loading="lazy" decoding="async"></figure>
           <div class="copy">
             <p class="label">Pôle 3</p>
-            <h3>Digital et e-learning</h3>
-            <p>Des outils et des contenus numériques pour former plus de monde, plus souvent.</p>
+            <h3>Digital, e-learning et contenus</h3>
+            <p>Des outils et des contenus numériques pour former plus de monde, plus souvent, y compris loin des grandes villes.</p>
             <ul class="list">
               <li>Plateformes e-learning, LMS, marketplace de formations et applications mobiles</li>
-              <li>Production de contenus pédagogiques : vidéos, cours en ligne, podcasts, livres et guides</li>
+              <li>Production, édition et diffusion de contenus pédagogiques : vidéos, cours en ligne, podcasts, livres, guides, supports numériques et imprimés</li>
               <li>Abonnements, licences et services éducatifs en ligne</li>
               <li>Chaînes et contenus éducatifs sur les réseaux sociaux</li>
               <li>Logiciel SaaS de gestion de la formation et des talents</li>
@@ -541,16 +609,16 @@ footer a { text-decoration: none; }
         </div>
 
         <div class="tabpanel" role="tabpanel" id="pole-4" aria-labelledby="tab-4" hidden>
-          <figure><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&h=750&q=75" width="1000" height="750" alt="Public assis lors d'une conférence" loading="lazy" decoding="async"></figure>
+          <figure><img src="https://images.pexels.com/photos/29521026/pexels-photo-29521026.jpeg?auto=compress&cs=tinysrgb&w=1000&h=750&fit=crop" width="1000" height="750" alt="Participants découvrant des outils numériques lors d'un événement" loading="lazy" decoding="async"></figure>
           <div class="copy">
             <p class="label">Pôle 4</p>
             <h3>Événements, espaces et partenariats</h3>
             <p>Des lieux, des événements et un réseau pour faire se rencontrer formateurs, apprenants et organismes.</p>
             <ul class="list">
-              <li>Salons et forums de l'éducation, de l'emploi et de la formation</li>
-              <li>Location de salles de formation et coworking pédagogique</li>
-              <li>Matériel, outils et supports pédagogiques, import et export</li>
-              <li>Partenariats et franchises avec écoles, universités et organismes de formation</li>
+              <li>Salons, forums et événements de l'éducation, de l'emploi et de la formation</li>
+              <li>Location et gestion de salles de formation et d'espaces de coworking pédagogique</li>
+              <li>Achat, vente, import et export de matériel, d'outils et de supports pédagogiques</li>
+              <li>Représentation, franchise, partenariats et accords de distribution avec des organismes de formation, écoles et universités, au Maroc et à l'étranger</li>
               <li>Mise en relation entre formateurs, apprenants et organismes</li>
             </ul>
           </div>
@@ -576,22 +644,27 @@ footer a { text-decoration: none; }
       <div class="carousel reveal">
         <div class="track" tabindex="0" aria-label="Formats proposés">
           <article class="fcard">
-            <figure><img src="https://images.unsplash.com/photo-1573167507387-6b4b98cb7c13?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Réunion d'équipe autour d'une table de conférence" loading="lazy" decoding="async"><span class="tag">Présentiel</span></figure>
+            <figure><img src="https://images.pexels.com/photos/9489085/pexels-photo-9489085.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Formatrice écrivant au paperboard pendant une session" loading="lazy" decoding="async"><span class="tag">Présentiel</span></figure>
             <h3>Intra-entreprise</h3>
             <p>Un programme construit pour vos équipes, dans vos locaux ou dans nos salles.</p>
           </article>
           <article class="fcard">
-            <figure><img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Participants prenant des notes pendant une session" loading="lazy" decoding="async"><span class="tag">Présentiel</span></figure>
+            <figure><img src="https://images.pexels.com/photos/17314968/pexels-photo-17314968.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Participant attentif pendant une formation" loading="lazy" decoding="async"><span class="tag">Présentiel</span></figure>
             <h3>Inter-entreprises</h3>
             <p>Des sessions ouvertes qui réunissent des participants de plusieurs organisations.</p>
           </article>
           <article class="fcard">
-            <figure><img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Visioconférence avec plusieurs participants sur un ordinateur portable" loading="lazy" decoding="async"><span class="tag">À distance</span></figure>
+            <figure><img src="https://images.pexels.com/photos/31747998/pexels-photo-31747998.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Enseignant donnant un cours en plein air à un groupe d'élèves" loading="lazy" decoding="async"><span class="tag">Sur le terrain</span></figure>
+            <h3>Formations en milieu rural</h3>
+            <p>Des sessions organisées dans les communes et les villages, avec les coopératives et les associations.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Visioconférence avec plusieurs participants sur un ordinateur portable" style="object-position: 72% 50%" loading="lazy" decoding="async"><span class="tag">À distance</span></figure>
             <h3>Webinaires</h3>
             <p>Des sessions en direct et interactives, accessibles depuis n'importe où.</p>
           </article>
           <article class="fcard">
-            <figure><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Apprenant avec un casque suivant un cours sur ordinateur" loading="lazy" decoding="async"><span class="tag">À distance</span></figure>
+            <figure><img src="https://images.pexels.com/photos/5973367/pexels-photo-5973367.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Apprenante suivant un cours en ligne sur son ordinateur portable" loading="lazy" decoding="async"><span class="tag">À distance</span></figure>
             <h3>E-learning</h3>
             <p>Des parcours en ligne sur plateforme, à suivre à son rythme.</p>
           </article>
@@ -601,14 +674,19 @@ footer a { text-decoration: none; }
             <p>Un accompagnement personnalisé pour les managers et les dirigeants.</p>
           </article>
           <article class="fcard">
-            <figure><img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Groupe travaillant ensemble autour d'une table en bois" loading="lazy" decoding="async"><span class="tag">Accompagnement</span></figure>
+            <figure><img src="https://images.pexels.com/photos/20853660/pexels-photo-20853660.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Atelier collectif réunissant des adultes autour d'un formateur" loading="lazy" decoding="async"><span class="tag">Accompagnement</span></figure>
             <h3>Coaching d'équipe</h3>
             <p>Des séances collectives pour renforcer la cohésion et la performance.</p>
           </article>
           <article class="fcard">
-            <figure><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Enseignant présentant devant des étudiants en classe" loading="lazy" decoding="async"><span class="tag">Particuliers</span></figure>
-            <h3>Langues et soutien scolaire</h3>
-            <p>Cours de langues, soutien scolaire et préparation aux examens et concours.</p>
+            <figure><img src="https://images.pexels.com/photos/30362299/pexels-photo-30362299.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Élève souriant dans une salle de classe à Casablanca" loading="lazy" decoding="async"><span class="tag">Particuliers</span></figure>
+            <h3>Soutien scolaire et langues</h3>
+            <p>Soutien scolaire, accompagnement éducatif et cours de langues.</p>
+          </article>
+          <article class="fcard">
+            <figure><img src="https://images.pexels.com/photos/17022446/pexels-photo-17022446.jpeg?auto=compress&cs=tinysrgb&w=700&h=875&fit=crop" width="700" height="875" alt="Lycéennes concentrées pendant un cours" loading="lazy" decoding="async"><span class="tag">Particuliers</span></figure>
+            <h3>Examens et concours</h3>
+            <p>Préparation aux examens, aux concours et aux certifications professionnelles.</p>
           </article>
           <article class="fcard">
             <figure><img src="https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" alt="Enregistrement d'un podcast en studio" loading="lazy" decoding="async"><span class="tag">Contenus</span></figure>
@@ -649,7 +727,7 @@ footer a { text-decoration: none; }
           <li>
             <span class="n">ÉTAPE 4</span>
             <h3>Réalisation</h3>
-            <p>En présentiel, à distance ou en blended, en intra ou en inter-entreprises.</p>
+            <p>En présentiel, à distance ou en blended, en ville comme en milieu rural.</p>
           </li>
           <li>
             <span class="n">ÉTAPE 5</span>
@@ -659,9 +737,6 @@ footer a { text-decoration: none; }
         </ol>
         <span class="rail" aria-hidden="true"><i></i></span>
       </div>
-      <div class="pills reveal" aria-label="Formats proposés">
-        <span>Intra-entreprise</span><span>Inter-entreprises</span><span>Webinaires</span><span>E-learning</span><span>Coaching individuel</span><span>Coaching d'équipe</span>
-      </div>
     </div>
   </section>
 
@@ -669,9 +744,9 @@ footer a { text-decoration: none; }
   <section class="band" aria-labelledby="band-title">
     <img src="https://images.unsplash.com/photo-1740602550091-0943d7cfb720?auto=format&fit=crop&w=2000&h=1100&q=70" width="2000" height="1100" alt="" loading="lazy" decoding="async">
     <div class="wrap">
-      <p class="label reveal">Maroc · International</p>
-      <h2 class="reveal" id="band-title">Au Maroc et à l'international</h2>
-      <p class="reveal">Nous intervenons partout au Maroc et à l'étranger, directement ou avec des écoles, des universités et des organismes de formation partenaires.</p>
+      <p class="label reveal">Maroc · Afrique · International</p>
+      <h2 class="reveal" id="band-title">Du Maroc à l'Afrique</h2>
+      <p class="reveal">Basés au Maroc, nous intervenons dans tout le Royaume et à l'étranger, en Afrique notamment, directement ou avec des écoles, des universités et des organismes de formation partenaires.</p>
       <a class="btn light reveal" href="#contact">Parler de votre projet <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </section>
@@ -690,20 +765,24 @@ footer a { text-decoration: none; }
           <div class="faq-a" id="faq-1"><div><p>Les Contrats Spéciaux de Formation (CSF) permettent aux entreprises assujetties à la taxe de formation professionnelle d'obtenir le remboursement d'une partie de leurs actions de formation, selon les conditions en vigueur. Nous préparons avec vous le plan de formation et le dossier.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Proposez-vous des formations sur mesure ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <div class="faq-a" id="faq-2"><div><p>Oui. En intra-entreprise, le programme est construit à partir de l'analyse de vos besoins, de vos métiers et de vos contraintes de planning.</p></div></div>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">Intervenez-vous en milieu rural ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-2"><div><p>Oui. Nous intervenons dans les communes rurales et les villages, auprès des coopératives, des associations, des jeunes et des femmes, avec des formats adaptés au terrain.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Les formations peuvent-elles se faire à distance ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <div class="faq-a" id="faq-3"><div><p>Oui, en webinaire, en e-learning ou en blended, qui combine sessions en salle et modules à distance.</p></div></div>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">Proposez-vous des formations sur mesure ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-3"><div><p>Oui. En intra-entreprise, le programme est construit à partir de l'analyse de vos besoins, de vos métiers et de vos contraintes de planning.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">Accompagnez-vous les particuliers ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <div class="faq-a" id="faq-4"><div><p>Oui : préparation aux examens, concours et certifications, cours de langues, soutien scolaire et coaching individuel.</p></div></div>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">Les formations peuvent-elles se faire à distance ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-4"><div><p>Oui, en webinaire, en e-learning ou en blended, qui combine sessions en salle et modules à distance.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Intervenez-vous en dehors du Maroc ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <div class="faq-a" id="faq-5"><div><p>Oui, nous intervenons au Maroc et à l'étranger, directement ou avec des organismes partenaires.</p></div></div>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5">Accompagnez-vous les particuliers ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-5"><div><p>Oui : préparation aux examens, concours et certifications, cours de langues, soutien scolaire et coaching individuel.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6">Intervenez-vous en dehors du Maroc ?<span class="plus"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <div class="faq-a" id="faq-6"><div><p>Oui, nous intervenons à l'étranger, en Afrique notamment, directement ou avec des écoles, des universités et des organismes partenaires.</p></div></div>
         </div>
       </div>
     </div>
@@ -715,20 +794,20 @@ footer a { text-decoration: none; }
       <div class="head reveal">
         <p class="label">Contact</p>
         <h2>Parlons de votre projet</h2>
-        <p>Dites-nous qui vous souhaitez former, sur quels sujets et dans quels délais. Nous revenons vers vous avec une proposition et, si votre entreprise y est éligible, le montage du dossier CSF.</p>
-        <a class="btn light" href="mailto:sales@formadex-consulting.com">Écrire à l'équipe commerciale <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p>Dites-nous qui vous souhaitez former, sur quels sujets, où et dans quels délais. Nous revenons vers vous avec une proposition et, si votre entreprise y est éligible, le montage du dossier CSF.</p>
+        <a class="btn primary" href="mailto:sales@formadex-consulting.com">Écrire à l'équipe commerciale <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
       <dl class="mails reveal">
         <div>
-          <dt class="label">Ventes et devis</dt>
+          <dt>Ventes et devis</dt>
           <dd><a href="mailto:sales@formadex-consulting.com">sales@formadex-consulting.com</a><button class="copy-btn" type="button" data-copy="sales@formadex-consulting.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5v-6A1.5 1.5 0 0 1 4.5 3h6"/></svg><span>Copier</span></button></dd>
         </div>
         <div>
-          <dt class="label">Contact direct</dt>
+          <dt>Contact direct</dt>
           <dd><a href="mailto:i.fouad@formadex-consulting.com">i.fouad@formadex-consulting.com</a><button class="copy-btn" type="button" data-copy="i.fouad@formadex-consulting.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5v-6A1.5 1.5 0 0 1 4.5 3h6"/></svg><span>Copier</span></button></dd>
         </div>
         <div>
-          <dt class="label">Contact direct</dt>
+          <dt>Contact direct</dt>
           <dd><a href="mailto:b.khalid@formadex-consulting.com">b.khalid@formadex-consulting.com</a><button class="copy-btn" type="button" data-copy="b.khalid@formadex-consulting.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5v-6A1.5 1.5 0 0 1 4.5 3h6"/></svg><span>Copier</span></button></dd>
         </div>
       </dl>
@@ -739,7 +818,7 @@ footer a { text-decoration: none; }
 <footer>
   <div class="wrap">
     <span>© 2026 Formadex Consulting · formadex-consulting.com</span>
-    <a href="https://unsplash.com" target="_blank" rel="noopener">Photos : Unsplash</a>
+    <span>Photos : <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> et <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
   </div>
 </footer>
 
@@ -920,7 +999,7 @@ footer a { text-decoration: none; }
       const target = id === '#top' ? 0 : document.querySelector(id);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -72, duration: 1.1 });
+      lenis.scrollTo(target, { offset: -76, duration: 1.1 });
     };
     const anchors = $$('a[href^="#"]');
     anchors.forEach(a => a.addEventListener('click', onAnchor));
@@ -938,6 +1017,11 @@ footer a { text-decoration: none; }
       once: true,
       onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.07, overwrite: true })
     });
+    // Image reveal: clip from the bottom edge up, staggered across the bento
+    gsap.fromTo('.reveal-img', { clipPath: 'inset(0% 0% 100% 0% round 16px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.1, ease: 'expo.out', stagger: 0.08,
+      scrollTrigger: { trigger: '.bento', start: 'top 80%', once: true }
+    });
     gsap.from('.fcard', {
       y: 32, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06,
       scrollTrigger: { trigger: '.track', start: 'top 85%', once: true }
@@ -950,7 +1034,7 @@ footer a { text-decoration: none; }
   });
   mm.add({
     motion: '(prefers-reduced-motion: no-preference)',
-    desktop: '(min-width: 960px)'
+    desktop: '(min-width: 1024px)'
   }, ctx => {
     const { motion, desktop } = ctx.conditions;
     if (!motion) { light(1); return; }
