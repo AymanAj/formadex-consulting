@@ -20,7 +20,10 @@
     if (!value) return;
     el.hidden = false;
     const link = el.matches('a') ? el : $('a', el);
-    if (link) link.href = hrefFor[key](value);
+    if (link) {
+      link.href = hrefFor[key](value);
+      if (key !== 'phone') { link.target = '_blank'; link.rel = 'noopener'; }
+    }
     const text = $('[data-value]', el);
     if (text) text.textContent = value;
   });

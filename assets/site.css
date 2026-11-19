@@ -295,11 +295,21 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
 .filter:active { transform: scale(0.97); }
 .filter[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); box-shadow: none; }
 @media (hover: hover) and (pointer: fine) { .filter[aria-pressed="false"]:hover { background: var(--accent-soft); color: var(--accent-ink); } }
-.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-.theme .pole { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.theme dl { margin: 4px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; font-size: 0.875rem; line-height: 1.5; }
-.theme dt { font-weight: 700; color: var(--ink); }
-.theme dd { margin: 0; color: var(--text); }
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.theme { padding: 28px; gap: 12px; transition: transform 200ms var(--ease-out), box-shadow 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .theme:hover { transform: translateY(-3px); box-shadow: var(--e4); } }
+.theme .pole {
+  align-self: flex-start; padding: 4px 10px; border-radius: 9999px; background: var(--accent-soft);
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink);
+}
+.theme h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.025em; text-wrap: pretty; margin-top: 4px; }
+.theme .obj { font-size: 0.9375rem; line-height: 1.6; color: var(--text); }
+.theme .meta {
+  list-style: none; margin: auto 0 0; padding: 16px 0 0; border-top: 1px solid var(--hairline);
+  display: grid; gap: 8px; font-size: 0.875rem; line-height: 1.45; color: var(--ink);
+}
+.theme .meta li { display: flex; align-items: flex-start; gap: 10px; }
+.theme .meta .icon { color: var(--accent); margin-top: 1px; }
 
 /* Carousel */
 .carousel { display: grid; gap: 24px; min-width: 0; }
@@ -451,10 +461,10 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
 .copy-btn span { transition: filter 200ms ease, opacity 200ms ease; }
 .copy-btn.is-swapping span { filter: blur(2px); opacity: 0.4; }
 
-/* WhatsApp button (shown only once a number is set in assets/site.js) */
+/* WhatsApp button: links to the contact form until a number is set in assets/site.js */
 .wa-float {
   position: fixed; z-index: 60;
-  right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  left: max(20px, env(safe-area-inset-left, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px));
   display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
   background: #25D366; color: #FFFFFF; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
   transition: transform 160ms var(--ease-out);
