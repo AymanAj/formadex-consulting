@@ -87,6 +87,8 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
   display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
   font-weight: 700; font-size: 0.9375rem; color: var(--accent); text-decoration: none;
 }
+.link-arrow { transition: transform 160ms var(--ease-out); }
+.link-arrow:active { transform: scale(0.97); }
 .link-arrow .icon { transition: transform 200ms var(--ease-out); }
 .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
@@ -250,7 +252,7 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
 .bento figure { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--canvas-soft-2); }
 .bento figure:nth-child(1) { grid-row: span 2; }
 .bento figure:nth-child(4) { grid-column: span 2; }
-.bento img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.bento img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
 @media (hover: hover) and (pointer: fine) { .bento figure:hover img { transform: scale(1.04); } }
 .bento figcaption {
   position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 9999px;
@@ -322,7 +324,7 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
 .track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .fcard { scroll-snap-align: start; display: grid; gap: 14px; align-content: start; }
 .fcard figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--canvas-soft-2); }
-.fcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); pointer-events: none; -webkit-user-drag: none; }
+.fcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; pointer-events: none; -webkit-user-drag: none; }
 @media (hover: hover) and (pointer: fine) { .fcard:hover img { transform: scale(1.04); } }
 .fcard .tag {
   position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 9999px;
@@ -422,7 +424,11 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8125rem; line-height: 1.5; color: var(--text); }
 .consent input { margin: 2px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
 .consent a { color: var(--accent-ink); }
-.form-status { font-size: 0.875rem; line-height: 1.5; color: var(--accent-ink); background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+.form-status {
+  font-size: 0.875rem; line-height: 1.5; color: var(--accent-ink); background: var(--accent-soft); border-radius: 12px; padding: 12px 14px;
+  transition: opacity 250ms ease, transform 250ms var(--ease-out);
+  @starting-style { opacity: 0; transform: translateY(4px); }
+}
 
 /* Newsletter */
 .newsletter .wrap { padding-block: 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
@@ -467,10 +473,12 @@ mark.todo { background: #FFF3C4; color: #6B4E00; padding: 1px 6px; border-radius
   left: max(20px, env(safe-area-inset-left, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px));
   display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
   background: #25D366; color: #FFFFFF; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
-  transition: transform 160ms var(--ease-out);
+  transition: transform 160ms var(--ease-out), box-shadow 200ms ease;
 }
 .wa-float:active { transform: scale(0.95); }
-.wa-float .icon { width: 26px; height: 26px; }
+.wa-float:focus-visible { outline-color: #128C7E; }
+.wa-icon { width: 28px; height: 28px; fill: currentColor; }
+@media (hover: hover) and (pointer: fine) { .wa-float:hover { transform: scale(1.06); box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.4); } }
 
 /* Inner pages */
 .page-hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--hairline); }
@@ -553,4 +561,6 @@ footer a { text-decoration: none; }
   .slide img, .slide.is-active img { transform: none; transition: none; }
   .bar.is-active i { animation: none; transform: scaleX(1); }
   .fcard img, .bento img { transition: none; }
+  .pcard, .theme, .wa-float, .link-arrow { transition: none; }
+  .pcard:hover, .theme:hover, .wa-float:hover { transform: none; }
 }

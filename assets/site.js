@@ -90,10 +90,10 @@
       if (tablist.scrollWidth > tablist.clientWidth) tablist.scrollTo({ left: t.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
       if (!animate || reduce) return;
       const panel = document.getElementById(t.getAttribute('aria-controls'));
-      $('img', panel).animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500, easing: EASE });
+      $('img', panel).animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, easing: EASE });
       [...$('.copy', panel).children].forEach((el, i) => el.animate(
         [{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(2px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-        { duration: 350, delay: i * 40, easing: EASE, fill: 'backwards' }
+        { duration: 250, delay: i * 30, easing: EASE, fill: 'backwards' }
       ));
     };
     tabs.forEach(t => t.addEventListener('click', () => select(t, true)));
